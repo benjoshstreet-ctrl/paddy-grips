@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paddy Grips | Hoodless Animal Crawling Onesies with Built-In Knee Grips</title>
+  <title>Paddy Grips | Hoodless Animal Crawling Onesies for Healthy Growing Knees</title>
   <style>
+    @import url('https://googleapis.com');
+
     :root {
       --bg-cream: #FBF8F3;
       --bg-white: #FFFFFF;
@@ -30,723 +32,265 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    body, button, input, select, textarea {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-cream);
       color: var(--text-dark);
       line-height: 1.6;
       overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .brand-name, .price {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.4px;
     }
 
     @keyframes floatBob {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-8px); }
     }
-
     @keyframes gripPulse {
       0%, 100% { transform: scale(1); opacity: 0.85; }
       50% { transform: scale(1.25); opacity: 1; }
     }
-
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     .announcement-bar {
       background: linear-gradient(90deg, var(--primary-forest-dark), var(--primary-forest), var(--primary-forest-dark));
-      color: #FFFFFF;
-      font-size: 0.83rem;
-      font-weight: 700;
-      padding: 10px 0;
-      overflow: hidden;
-      white-space: nowrap;
+      color: #FFFFFF; font-size: 0.83rem; font-weight: 700; padding: 10px 0; overflow: hidden; white-space: nowrap;
     }
-    .marquee-track {
-      display: inline-block;
-      animation: marqueeScroll 26s linear infinite;
-    }
+    .marquee-track { display: inline-block; animation: marqueeScroll 26s linear infinite; }
     .marquee-track span { margin: 0 28px; }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background-color: rgba(251, 248, 243, 0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 14px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: sticky; top: 0; z-index: 120; background-color: rgba(251, 248, 243, 0.92);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft);
+      padding: 14px 6%; display: flex; justify-content: space-between; align-items: center;
     }
-
     .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text-dark); }
     .brand-icon {
-      width: 40px; height: 40px;
-      background: linear-gradient(135deg, var(--primary-forest), var(--primary-forest-dark));
-      color: #FFFFFF;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      box-shadow: var(--shadow-sm);
+      width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-forest), var(--primary-forest-dark));
+      color: #FFFFFF; border-radius: 12px; display: grid; place-items: center; box-shadow: var(--shadow-sm);
     }
-    .brand-name { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+    .brand-name { font-size: 1.45rem; font-weight: 800; }
     .brand-sub { display: block; font-size: 0.66rem; font-weight: 800; color: var(--primary-forest); text-transform: uppercase; letter-spacing: 0.9px; margin-top: -4px; }
 
     nav { display: flex; gap: 24px; align-items: center; }
-    nav a {
-      text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s;
-    }
+    nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.92rem; transition: color 0.2s; }
     nav a:hover { color: var(--primary-forest); }
 
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .cart-btn {
-      background: var(--bg-white);
-      border: 1px solid var(--border-soft);
-      color: var(--text-dark);
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
+      background: var(--bg-white); border: 1px solid var(--border-soft); color: var(--text-dark);
+      padding: 10px 18px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow-sm);
       transition: transform 0.2s var(--ease), border-color 0.2s;
     }
     .cart-btn:hover { border-color: var(--primary-forest); transform: translateY(-2px); }
-    .cart-count {
-      background: var(--accent-terracotta);
-      color: #FFFFFF;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-    }
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-white);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 1.15rem;
-      cursor: pointer;
-    }
+    .cart-count { background: var(--accent-terracotta); color: #FFFFFF; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: var(--radius-pill); }
+    .mobile-menu-btn { display: none; background: var(--bg-white); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 11px; font-size: 1.15rem; cursor: pointer; }
 
     .hero {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 58px 6% 52px;
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 44px;
-      align-items: center;
+      max-width: 1220px; margin: 0 auto; padding: 58px 6% 52px;
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center;
     }
     .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-sand);
-      color: var(--primary-forest-dark);
-      font-weight: 700;
-      font-size: 0.83rem;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 18px;
-      border: 1px solid var(--border-soft);
+      display: inline-flex; align-items: center; gap: 8px; background: var(--bg-sand);
+      color: var(--primary-forest-dark); font-weight: 700; font-size: 0.83rem;
+      padding: 8px 16px; border-radius: var(--radius-pill); margin-bottom: 18px; border: 1px solid var(--border-soft);
     }
-    .hero h1 { font-size: 3.1rem; line-height: 1.08; letter-spacing: -1.1px; margin-bottom: 18px; }
+    .hero h1 { font-size: 3.15rem; line-height: 1.08; margin-bottom: 18px; }
     .hero h1 span { color: var(--primary-forest); }
-    .hero p { font-size: 1.07rem; color: var(--text-muted); margin-bottom: 26px; max-width: 550px; }
+    .hero p { font-size: 1.06rem; color: var(--text-muted); margin-bottom: 26px; max-width: 550px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
 
     .btn-primary {
-      background: var(--primary-forest);
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 15px 30px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.98rem;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(62, 107, 82, 0.25);
-      transition: transform 0.2s var(--ease), background 0.2s;
+      background: var(--primary-forest); color: #FFFFFF; text-decoration: none; padding: 15px 30px;
+      border-radius: var(--radius-pill); font-weight: 700; font-size: 0.98rem; border: none; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(62, 107, 82, 0.25); transition: transform 0.2s var(--ease), background 0.2s;
     }
     .btn-primary:hover { background: var(--primary-forest-dark); transform: translateY(-2px); }
     .btn-secondary {
-      background: var(--bg-white);
-      color: var(--text-dark);
-      text-decoration: none;
-      padding: 15px 26px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.98rem;
-      border: 1px solid var(--border-soft);
-      cursor: pointer;
-      transition: transform 0.2s var(--ease), border-color 0.2s;
+      background: var(--bg-white); color: var(--text-dark); text-decoration: none; padding: 15px 26px;
+      border-radius: var(--radius-pill); font-weight: 700; font-size: 0.98rem; border: 1px solid var(--border-soft);
+      cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s;
     }
     .btn-secondary:hover { border-color: var(--text-dark); transform: translateY(-2px); }
-
     .hero-proof { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.87rem; color: var(--text-muted); font-weight: 600; }
     .proof-item { display: flex; align-items: center; gap: 6px; }
-
     .hero-showcase {
-      background: linear-gradient(145deg, #F3ECE1, #E3D6BF);
-      border-radius: var(--radius-xl);
-      padding: 26px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-soft);
-      text-align: center;
-      position: relative;
+      background: linear-gradient(145deg, #F3ECE1, #E3D6BF); border-radius: var(--radius-xl);
+      padding: 26px; box-shadow: var(--shadow-md); border: 1px solid var(--border-soft); text-align: center;
     }
-
-    .animal-switcher-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
+    .animal-switcher-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .animal-tab {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid var(--border-soft);
-      color: var(--text-dark);
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s var(--ease);
+      background: rgba(255, 255, 255, 0.75); border: 1px solid var(--border-soft); color: var(--text-dark);
+      padding: 6px 13px; border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
     }
-    .animal-tab.active, .animal-tab:hover {
-      background: var(--primary-forest);
-      color: #FFFFFF;
-      border-color: var(--primary-forest);
-      transform: translateY(-1px);
-    }
-
-    .mockup-card {
-      background-color: var(--bg-white);
-      border-radius: var(--radius-lg);
-      padding: 26px 20px;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.3s var(--ease);
-    }
+    .animal-tab.active, .animal-tab:hover { background: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
+    .mockup-card { background-color: var(--bg-white); border-radius: var(--radius-lg); padding: 26px 20px; box-shadow: var(--shadow-sm); }
     .mockup-svg-wrap { animation: floatBob 4.2s ease-in-out infinite; }
     .pulse-dot { animation: gripPulse 2s ease-in-out infinite; transform-origin: center; }
-
     .mockup-tag {
-      display: inline-block;
-      background: var(--primary-forest-light);
-      color: var(--primary-forest-dark);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 10px;
-      letter-spacing: 0.4px;
+      display: inline-block; background: var(--primary-forest-light); color: var(--primary-forest-dark);
+      font-size: 0.74rem; font-weight: 800; padding: 5px 12px; border-radius: var(--radius-pill); margin-bottom: 10px;
     }
-
     .callout-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
     .callout-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      font-size: 0.77rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      color: var(--text-dark);
+      display: inline-flex; align-items: center; gap: 6px; background-color: var(--bg-cream);
+      border: 1px solid var(--border-soft); font-size: 0.77rem; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill);
     }
 
-    .trust-strip {
-      background-color: var(--bg-white);
-      border-top: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 34px 6%;
-    }
-    .trust-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 24px;
-      text-align: center;
-    }
-    .trust-icon {
-      width: 46px; height: 46px;
-      margin: 0 auto 12px;
-      background-color: var(--primary-forest-light);
-      color: var(--primary-forest);
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      transition: transform 0.25s var(--ease);
-    }
-    .trust-item:hover .trust-icon { transform: scale(1.1) rotate(-4deg); }
-    .trust-item h4 { font-size: 1rem; margin-bottom: 5px; }
+    .trust-strip { background-color: var(--bg-white); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 34px 6%; }
+    .trust-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; text-align: center; }
+    .trust-icon { width: 46px; height: 46px; margin: 0 auto 12px; background-color: var(--primary-forest-light); color: var(--primary-forest); border-radius: 14px; display: grid; place-items: center; }
+    .trust-item h4 { font-size: 1.04rem; margin-bottom: 5px; }
     .trust-item p { font-size: 0.86rem; color: var(--text-muted); }
 
     .section { max-width: 1220px; margin: 0 auto; padding: 78px 6%; }
     .section-header { text-align: center; max-width: 710px; margin: 0 auto 44px; }
-    .section-header h2 { font-size: 2.3rem; letter-spacing: -0.7px; margin-bottom: 12px; }
+    .section-header h2 { font-size: 2.3rem; margin-bottom: 12px; }
     .section-header p { color: var(--text-muted); font-size: 1.05rem; }
 
     .bundle-builder {
       background: linear-gradient(135deg, var(--primary-forest-dark), var(--primary-forest));
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      margin-bottom: 42px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF; border-radius: var(--radius-lg); padding: 32px; margin-bottom: 42px; box-shadow: var(--shadow-md);
     }
-    .bundle-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .bundle-top { margin-bottom: 20px; }
     .bundle-badge {
-      display: inline-block;
-      background-color: var(--accent-honey);
-      color: #1E2321;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      display: inline-block; background-color: var(--accent-honey); color: #1E2321;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: var(--radius-pill); margin-bottom: 6px; text-transform: uppercase;
     }
     .bundle-builder h3 { font-size: 1.45rem; margin-bottom: 4px; }
     .bundle-builder p { font-size: 0.93rem; color: #E3EFE8; }
     .bundle-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; }
     .bundle-field label { display: block; font-size: 0.78rem; font-weight: 700; color: #D7E8DF; margin-bottom: 6px; }
-    .bundle-field select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background-color: #FFFFFF;
-      color: var(--text-dark);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .bundle-btn {
-      background-color: var(--accent-honey);
-      color: #1E2321;
-      border: none;
-      padding: 13px 24px;
-      border-radius: var(--radius-md);
-      font-weight: 800;
-      font-size: 0.94rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.2s var(--ease), filter 0.2s;
-    }
-    .bundle-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .bundle-field select { width: 100%; padding: 12px 14px; border-radius: var(--radius-md); border: none; background-color: #FFFFFF; color: var(--text-dark); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .bundle-btn { background-color: var(--accent-honey); color: #1E2321; border: none; padding: 13px 24px; border-radius: var(--radius-md); font-weight: 800; font-size: 0.94rem; cursor: pointer; white-space: nowrap; transition: transform 0.2s; }
+    .bundle-btn:hover { transform: translateY(-2px); }
 
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 26px;
-    }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 26px; }
     .product-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+      background-color: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm); transition: transform 0.25s;
     }
     .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-
-    .product-visual {
-      height: 200px;
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      position: relative;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .product-visual svg { transition: transform 0.35s var(--ease); }
-    .product-card:hover .product-visual svg { transform: scale(1.08); }
-
-    .animal-tag {
-      position: absolute;
-      top: 12px; left: 12px;
-      background-color: rgba(255, 255, 255, 0.95);
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-    }
-    .foot-tag {
-      position: absolute;
-      bottom: 10px; right: 10px;
-      background-color: rgba(30, 35, 33, 0.82);
-      color: #FFFFFF;
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-    }
-    .quick-view-chip {
-      position: absolute;
-      bottom: 10px; left: 10px;
-      background-color: rgba(255, 255, 255, 0.95);
-      color: var(--text-dark);
-      border: 1px solid var(--border-soft);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .quick-view-chip:hover { background: var(--primary-forest); color: #FFFFFF; }
-
+    .product-visual { height: 200px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; position: relative; cursor: pointer; }
+    .animal-tag { position: absolute; top: 12px; left: 12px; background-color: rgba(255, 255, 255, 0.95); font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: var(--radius-pill); }
+    .foot-tag { position: absolute; bottom: 10px; right: 10px; background-color: rgba(30, 35, 33, 0.82); color: #FFFFFF; font-size: 0.71rem; font-weight: 700; padding: 4px 9px; border-radius: var(--radius-pill); }
+    .quick-view-chip { position: absolute; bottom: 10px; left: 10px; background-color: rgba(255, 255, 255, 0.95); color: var(--text-dark); border: 1px solid var(--border-soft); font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: var(--radius-pill); cursor: pointer; }
     .product-title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-    .product-title-row h3 { font-size: 1.16rem; }
-    .price { font-size: 1.12rem; font-weight: 800; color: var(--primary-forest-dark); }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--primary-forest-dark); }
     .product-desc { font-size: 0.89rem; color: var(--text-muted); margin-bottom: 12px; }
-
     .feature-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .f-chip {
-      background: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
+    .f-chip { background: var(--bg-cream); border: 1px solid var(--border-soft); font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
     .size-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .size-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
     .size-guide-link { font-size: 0.78rem; font-weight: 700; color: var(--primary-forest); text-decoration: underline; }
     .size-row { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-    .size-pill {
-      border: 1px solid var(--border-soft);
-      background-color: var(--bg-cream);
-      color: var(--text-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+    .size-pill { border: 1px solid var(--border-soft); background-color: var(--bg-cream); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill); cursor: pointer; }
     .size-pill.active { background-color: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
-
-    .add-btn {
-      width: 100%;
-      background-color: var(--text-dark);
-      color: #FFFFFF;
-      border: none;
-      padding: 13px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .add-btn:hover { background-color: var(--primary-forest); transform: translateY(-1px); }
+    .add-btn { width: 100%; background-color: var(--text-dark); color: #FFFFFF; border: none; padding: 13px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: background 0.2s; }
+    .add-btn:hover { background-color: var(--primary-forest); }
     .exchange-note { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
 
-    .hero-proof { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.87rem; color: var(--text-muted); font-weight: 600; }
-    .proof-item { display: flex; align-items: center; gap: 6px; }
+    .fit-safety-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+    .info-panel {
+      background-color: var(--bg-white); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm);
+    }
+    .info-panel h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .calc-box {
+      background: linear-gradient(145deg, var(--primary-forest-light), #F4FAF6);
+      border: 1.5px solid #B8D9C5; border-radius: var(--radius-lg); padding: 20px; margin: 14px 0 22px;
+    }
+    .calc-title { font-size: 0.92rem; font-weight: 800; color: var(--primary-forest-dark); margin-bottom: 12px; }
+    .calc-inputs { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+    .calc-inputs label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .calc-inputs input {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border-soft);
+      background: #FFFFFF; font-size: 0.95rem; font-weight: 700;
+    }
+    .calc-btn {
+      background-color: var(--primary-forest); color: #FFFFFF; border: none; padding: 12px 20px;
+      border-radius: 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: transform 0.15s;
+    }
+    .calc-btn:hover { background-color: var(--primary-forest-dark); transform: translateY(-1px); }
 
-    .hero-showcase {
-      background: linear-gradient(145deg, #F3ECE1, #E3D6BF);
-      border-radius: var(--radius-xl);
-      padding: 26px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-soft);
-      text-align: center;
-      position: relative;
+    .calc-result-card {
+      display: none; margin-top: 16px; background: #FFFFFF; border: 1.5px solid var(--primary-forest);
+      border-radius: var(--radius-md); padding: 16px; animation: popIn 0.35s var(--ease);
     }
+    .calc-result-badge {
+      display: inline-block; background: var(--accent-honey); color: #1E2321;
+      font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: var(--radius-pill); margin-bottom: 6px;
+    }
+    .calc-result-card h4 { font-size: 1.15rem; color: var(--primary-forest-dark); margin-bottom: 4px; }
+    .calc-result-card p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px; }
+    .calc-quick-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-pick-btn {
+      background: var(--bg-cream); border: 1px solid var(--border-soft); color: var(--text-dark);
+      font-size: 0.78rem; font-weight: 700; padding: 7px 12px; border-radius: var(--radius-pill);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .quick-pick-btn:hover { background: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
 
-    .animal-switcher-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .animal-tab {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid var(--border-soft);
-      color: var(--text-dark);
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s var(--ease);
-    }
-    .animal-tab.active, .animal-tab:hover {
-      background: var(--primary-forest);
-      color: #FFFFFF;
-      border-color: var(--primary-forest);
-      transform: translateY(-1px);
-    }
+    .size-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    .size-table th, .size-table td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--border-soft); }
+    .size-table th { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    .size-table tr.highlight-row { background-color: var(--accent-honey-light); font-weight: 700; }
 
-    .mockup-card {
-      background-color: var(--bg-white);
-      border-radius: var(--radius-lg);
-      padding: 26px 20px;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.3s var(--ease);
-    }
-    .mockup-svg-wrap { animation: floatBob 4.2s ease-in-out infinite; }
-    .pulse-dot { animation: gripPulse 2s ease-in-out infinite; transform-origin: center; }
-
-    .mockup-tag {
-      display: inline-block;
-      background: var(--primary-forest-light);
-      color: var(--primary-forest-dark);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 10px;
-      letter-spacing: 0.4px;
+    .spec-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .spec-list li { font-size: 0.91rem; color: var(--text-dark); padding-left: 22px; position: relative; }
+    .spec-list li::before { content: "✓"; position: absolute; left: 0; color: var(--primary-forest); font-weight: 800; }
+    .cert-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .cert-badge {
+      background-color: var(--bg-sand); color: var(--text-dark); font-size: 0.77rem;
+      font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill);
     }
 
-    .callout-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
-    .callout-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      font-size: 0.77rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      color: var(--text-dark);
+    .inspector-card {
+      background-color: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--radius-xl);
+      padding: 36px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px;
+      align-items: center; box-shadow: var(--shadow-md); margin-bottom: 48px;
     }
+    .layer-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .layer-tab {
+      background-color: var(--bg-cream); border: 1px solid var(--border-soft); color: var(--text-dark);
+      padding: 9px 15px; border-radius: var(--radius-pill); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .layer-tab.active { background-color: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
+    .layer-detail-box {
+      background-color: var(--bg-cream); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md); padding: 18px;
+    }
+    .layer-detail-box h4 { font-size: 1.05rem; margin-bottom: 6px; color: var(--primary-forest-dark); }
+    .layer-detail-box p { font-size: 0.92rem; color: var(--text-muted); }
 
-    .trust-strip {
-      background-color: var(--bg-white);
-      border-top: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 34px 6%;
+    .diagram-frame {
+      background: linear-gradient(145deg, #F3ECE1, #E6DBC8); border-radius: var(--radius-lg);
+      padding: 24px; text-align: center; border: 1px solid var(--border-soft);
     }
-    .trust-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 24px;
-      text-align: center;
+    .layer-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .layer-pill {
+      background-color: var(--bg-white); border: 2px solid transparent; border-radius: var(--radius-md);
+      padding: 11px 14px; font-size: 0.85rem; font-weight: 700; display: flex;
+      justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s;
     }
-    .trust-icon {
-      width: 46px; height: 46px;
-      margin: 0 auto 12px;
-      background-color: var(--primary-forest-light);
-      color: var(--primary-forest);
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      transition: transform 0.25s var(--ease);
-    }
-    .trust-item:hover .trust-icon { transform: scale(1.1) rotate(-4deg); }
-    .trust-item h4 { font-size: 1rem; margin-bottom: 5px; }
-    .trust-item p { font-size: 0.86rem; color: var(--text-muted); }
+    .layer-pill.active-layer { border-color: var(--primary-forest); background-color: var(--primary-forest-light); }
+    .layer-pill span { color: var(--primary-forest); font-size: 0.76rem; }
 
-    .section { max-width: 1220px; margin: 0 auto; padding: 78px 6%; }
-    .section-header { text-align: center; max-width: 710px; margin: 0 auto 44px; }
-    .section-header h2 { font-size: 2.3rem; letter-spacing: -0.7px; margin-bottom: 12px; }
-    .section-header p { color: var(--text-muted); font-size: 1.05rem; }
-
-    .bundle-builder {
-      background: linear-gradient(135deg, var(--primary-forest-dark), var(--primary-forest));
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      margin-bottom: 42px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .bundle-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
-    .bundle-badge {
-      display: inline-block;
-      background-color: var(--accent-honey);
-      color: #1E2321;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .bundle-builder h3 { font-size: 1.45rem; margin-bottom: 4px; }
-    .bundle-builder p { font-size: 0.93rem; color: #E3EFE8; }
-    .bundle-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; }
-    .bundle-field label { display: block; font-size: 0.78rem; font-weight: 700; color: #D7E8DF; margin-bottom: 6px; }
-    .bundle-field select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background-color: #FFFFFF;
-      color: var(--text-dark);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .bundle-btn {
-      background-color: var(--accent-honey);
-      color: #1E2321;
-      border: none;
-      padding: 13px 24px;
-      border-radius: var(--radius-md);
-      font-weight: 800;
-      font-size: 0.94rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.2s var(--ease), filter 0.2s;
-    }
-    .bundle-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 26px;
-    }
-    .product-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
-    }
-    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-
-    .product-visual {
-      height: 200px;
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      position: relative;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .product-visual svg { transition: transform 0.35s var(--ease); }
-    .product-card:hover .product-visual svg { transform: scale(1.08); }
-
-    .animal-tag {
-      position: absolute;
-      top: 12px; left: 12px;
-      background-color: rgba(255, 255, 255, 0.95);
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-    }
-    .foot-tag {
-      position: absolute;
-      bottom: 10px; right: 10px;
-      background-color: rgba(30, 35, 33, 0.82);
-      color: #FFFFFF;
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-    }
-    .quick-view-chip {
-      position: absolute;
-      bottom: 10px; left: 10px;
-      background-color: rgba(255, 255, 255, 0.95);
-      color: var(--text-dark);
-      border: 1px solid var(--border-soft);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .quick-view-chip:hover { background: var(--primary-forest); color: #FFFFFF; }
-
-    .product-title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-    .product-title-row h3 { font-size: 1.16rem; }
-    .price { font-size: 1.12rem; font-weight: 800; color: var(--primary-forest-dark); }
-    .product-desc { font-size: 0.89rem; color: var(--text-muted); margin-bottom: 12px; }
-
-    .feature-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .f-chip {
-      background: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .size-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .size-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
-    .size-guide-link { font-size: 0.78rem; font-weight: 700; color: var(--primary-forest); text-decoration: underline; }
-    .size-row { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-    .size-pill {
-      border: 1px solid var(--border-soft);
-      background-color: var(--bg-cream);
-      color: var(--text-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .size-pill.active { background-color: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
-
-    .add-btn {
-      width: 100%;
-      background-color: var(--text-dark);
-      color: #FFFFFF;
-      border: none;
-      padding: 13px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .add-btn:hover { background-color: var(--primary-forest); transform: translateY(-1px); }
-    .exchange-note { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
     .compare-box { background-color: var(--bg-sand); border-radius: var(--radius-xl); padding: 48px 5%; }
     .compare-table {
       width: 100%; border-collapse: collapse; background-color: var(--bg-white);
@@ -798,7 +342,7 @@
     .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-dark); }
     .form-group input, .form-group select, .form-group textarea {
       padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: var(--radius-md);
-      font-family: inherit; font-size: 0.95rem; background-color: var(--bg-cream); color: var(--text-dark);
+      font-size: 0.95rem; background-color: var(--bg-cream); color: var(--text-dark);
     }
     .form-status { margin-top: 14px; font-size: 0.92rem; font-weight: 700; color: var(--primary-forest-dark); display: none; }
 
@@ -852,7 +396,7 @@
       .hero-actions, .hero-proof { justify-content: center; }
       nav { display: none; }
       .mobile-menu-btn { display: inline-block; }
-      .hero h1 { font-size: 2.3rem; }
+      .hero h1 { font-size: 2.35rem; }
     }
   </style>
 </head>
@@ -860,17 +404,17 @@
 
   <div class="announcement-bar">
     <div class="marquee-track">
-      <span>FREE U.S. SHIPPING ON ORDERS $45+ ($4.95 FLAT RATE ON SINGLE ONESIES)</span>
+      <span>PROTECTING DEVELOPING KNEES ON HARDWOOD &amp; TILE FROM DAY ONE</span>
       <span>•</span>
-      <span>MIX &amp; MATCH ANY 2 CRAWLING ONESIES FOR $62 FLAT</span>
+      <span>MIX &amp; MATCH ANY 2 CRAWLING ONESIES FOR $62 + FREE U.S. SHIPPING</span>
       <span>•</span>
       <span>100% HOODLESS &amp; FLAT-BACK DESIGN FOR SAFE FLOOR PLAY</span>
       <span>•</span>
       <span>FREE 30-DAY SIZE EXCHANGES</span>
       <span>•</span>
-      <span>FREE U.S. SHIPPING ON ORDERS $45+ ($4.95 FLAT RATE ON SINGLE ONESIES)</span>
+      <span>PROTECTING DEVELOPING KNEES ON HARDWOOD &amp; TILE FROM DAY ONE</span>
       <span>•</span>
-      <span>MIX &amp; MATCH ANY 2 CRAWLING ONESIES FOR $62 FLAT</span>
+      <span>MIX &amp; MATCH ANY 2 CRAWLING ONESIES FOR $62 + FREE U.S. SHIPPING</span>
       <span>•</span>
       <span>100% HOODLESS &amp; FLAT-BACK DESIGN FOR SAFE FLOOR PLAY</span>
       <span>•</span>
@@ -895,35 +439,34 @@
       <a href="#shop">Shop Onesies</a>
       <a href="#fit-safety">Size Calculator</a>
       <a href="#inspector">Knee-Pad Tech</a>
-      <a href="#simulator">Floor Sim</a>
-      <a href="#story">Our Story</a>
+      <a href="#compare">Compare</a>
+      <a href="#story">Knee-Health Mission</a>
       <a href="#contact">Contact</a>
     </nav>
 
     <div class="header-actions">
-      <button class="cart-btn" onclick="toggleCart()">
+      <button type="button" class="cart-btn" onclick="toggleCart()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
         </svg>
         <span>Cart</span>
         <span class="cart-count" id="cartCount">0</span>
       </button>
-      <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open menu">☰</button>
+      <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open menu">☰</button>
     </div>
   </header>
 
   <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeMobileNavOutside(event)">
     <div class="mobile-nav-drawer">
       <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-soft);">
-        <strong>Navigation</strong>
-        <button class="close-cart" onclick="toggleMobileNav()">×</button>
+        <strong>Menu</strong>
+        <button type="button" class="close-cart" onclick="toggleMobileNav()">×</button>
       </div>
       <a href="#shop" onclick="toggleMobileNav()">Shop Animal Onesies</a>
-      <a href="#fit-safety" onclick="toggleMobileNav()">Interactive Size Calculator</a>
+      <a href="#fit-safety" onclick="toggleMobileNav()">Fun Size Calculator</a>
       <a href="#inspector" onclick="toggleMobileNav()">3-Layer Knee-Pad Tech</a>
-      <a href="#simulator" onclick="toggleMobileNav()">Hardwood Traction Sim</a>
       <a href="#compare" onclick="toggleMobileNav()">Compare vs. Knee Pads</a>
-      <a href="#story" onclick="toggleMobileNav()">Founder &amp; Safety Story</a>
+      <a href="#story" onclick="toggleMobileNav()">Our Knee-Health Mission</a>
       <a href="#faq" onclick="toggleMobileNav()">Laundry &amp; Safety FAQ</a>
       <a href="#contact" onclick="toggleMobileNav()">Contact Support</a>
     </div>
@@ -935,15 +478,15 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         </svg>
-        <span>Hoodless &amp; Car-Seat Safe • Ages 6–18 Months</span>
+        <span>Built to Protect Growing Knees • Ages 6–18 Months</span>
       </div>
-      <h1>Adorable Animal Onesies Built for <span>Safer Crawling.</span></h1>
+      <h1>Adorable Animal Onesies Built to <span>Protect Growing Knees.</span></h1>
       <p>
-        Slippery hardwood, tile, and laminate floors meet their match. Paddy Grips pairs breathable 180 GSM animal onesies with sewn-in 6mm cushioned knee pads and food-grade silicone traction dots that never twist or slide down.
+        Hardwood, tile, and laminate floors punish delicate infant joints during thousands of daily crawls. Paddy Grips cushions developing knees today to help prevent joint strain and bad knees as kids grow up—all inside a breathable, hoodless animal onesie.
       </p>
       <div class="hero-actions">
         <a href="#shop" class="btn-primary">Shop Animal Onesies</a>
-        <a href="#simulator" class="btn-secondary">Test Floor Traction Sim</a>
+        <a href="#fit-safety" class="btn-secondary">Find Your Baby's Exact Size</a>
       </div>
       <div class="hero-proof">
         <div class="proof-item">
@@ -959,10 +502,10 @@
 
     <div class="hero-showcase reveal">
       <div class="animal-switcher-tabs">
-        <button class="animal-tab active" onclick="switchHeroAnimal('bear', this)">Cozy Bear</button>
-        <button class="animal-tab" onclick="switchHeroAnimal('frog', this)">Leapfrog</button>
-        <button class="animal-tab" onclick="switchHeroAnimal('lion', this)">Little Lion</button>
-        <button class="animal-tab" onclick="switchHeroAnimal('dino', this)">Dino Explorer</button>
+        <button type="button" class="animal-tab active" onclick="switchHeroAnimal('bear', this)">Cozy Bear</button>
+        <button type="button" class="animal-tab" onclick="switchHeroAnimal('frog', this)">Leapfrog</button>
+        <button type="button" class="animal-tab" onclick="switchHeroAnimal('lion', this)">Little Lion</button>
+        <button type="button" class="animal-tab" onclick="switchHeroAnimal('dino', this)">Dino Explorer</button>
       </div>
       <div class="mockup-card">
         <span class="mockup-tag" id="heroAnimalTag">HOODLESS • FLAT-BACK COMFORT</span>
@@ -980,7 +523,7 @@
             <circle class="pulse-dot" cx="97" cy="91" r="2.8" fill="#FFFFFF"/>
           </svg>
         </div>
-        <h3 id="heroAnimalTitle" style="font-size: 1.22rem; margin-bottom: 6px;">Cozy Bear Crawling Onesie</h3>
+        <h3 id="heroAnimalTitle" style="font-size: 1.24rem; margin-bottom: 6px;">Cozy Bear Crawling Onesie</h3>
         <p id="heroAnimalDesc" style="font-size: 0.9rem; color: var(--text-muted);">
           Double-stitched pull-tested bear ears on a safe crew neckline + footless toe-grip cuffs.
         </p>
@@ -999,22 +542,22 @@
         <div class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <h4>100% Hoodless &amp; Flat-Back</h4>
-        <p>Safe for floor naps, tummy time, high chairs, and car seats with zero bulk on the spine.</p>
+        <h4>Protects Growing Joints</h4>
+        <p>6mm quilted foam cushions every impact on hard floors to support healthy knees as kids grow.</p>
       </div>
       <div class="trust-item">
         <div class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
-        <h4>Pull-Tested Animal Details</h4>
-        <p>Double-stitched ears and flat-printed trims tested for teething crawlers.</p>
+        <h4>100% Hoodless &amp; Flat-Back</h4>
+        <p>Safe for supervised floor naps, high chairs, and car seats with zero bulk along the spine.</p>
       </div>
       <div class="trust-item">
         <div class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
         </div>
-        <h4>Stay-Put 6mm Knee Pads</h4>
-        <p>Quilted cushioning + silicone dots stay aligned over knees without tight elastic straps.</p>
+        <h4>Pull-Tested Animal Details</h4>
+        <p>Double-stitched ears and flat-printed trims tested to withstand teething tugs.</p>
       </div>
       <div class="trust-item">
         <div class="trust-icon">
@@ -1074,7 +617,7 @@
             <option value="3|Little Lion Onesie|34|12-18M">Little Lion (12–18M)</option>
           </select>
         </div>
-        <button class="bundle-btn" onclick="addCustomBundle()">Add 2-Pack — $62</button>
+        <button type="button" class="bundle-btn" onclick="addCustomBundle()">Add 2-Pack — $62</button>
       </div>
     </div>
 
@@ -1107,13 +650,13 @@
             <a href="#fit-safety" class="size-guide-link">Size Calculator</a>
           </div>
           <div class="size-row">
-            <button class="size-pill active" onclick="selectSize(1, '6-9M', this)">6–9M</button>
-            <button class="size-pill" onclick="selectSize(1, '9-12M', this)">9–12M</button>
-            <button class="size-pill" onclick="selectSize(1, '12-18M', this)">12–18M</button>
+            <button type="button" class="size-pill active" onclick="selectSize(1, '6-9M', this)">6–9M</button>
+            <button type="button" class="size-pill" onclick="selectSize(1, '9-12M', this)">9–12M</button>
+            <button type="button" class="size-pill" onclick="selectSize(1, '12-18M', this)">12–18M</button>
           </div>
         </div>
         <div>
-          <button class="add-btn" onclick="addToCart('Cozy Bear Onesie', 34, 1)">Add Cozy Bear — $34</button>
+          <button type="button" class="add-btn" onclick="addToCart('Cozy Bear Onesie', 34, 1)">Add Cozy Bear — $34</button>
           <div class="exchange-note">$4.95 flat U.S. shipping • Free 30-day size exchanges</div>
         </div>
       </div>
@@ -1146,16 +689,17 @@
             <a href="#fit-safety" class="size-guide-link">Size Calculator</a>
           </div>
           <div class="size-row">
-            <button class="size-pill active" onclick="selectSize(2, '6-9M', this)">6–9M</button>
-            <button class="size-pill" onclick="selectSize(2, '9-12M', this)">9–12M</button>
-            <button class="size-pill" onclick="selectSize(2, '12-18M', this)">12–18M</button>
+            <button type="button" class="size-pill active" onclick="selectSize(2, '6-9M', this)">6–9M</button>
+            <button type="button" class="size-pill" onclick="selectSize(2, '9-12M', this)">9–12M</button>
+            <button type="button" class="size-pill" onclick="selectSize(2, '12-18M', this)">12–18M</button>
           </div>
         </div>
         <div>
-          <button class="add-btn" onclick="addToCart('Leapfrog Onesie', 34, 2)">Add Leapfrog — $34</button>
+          <button type="button" class="add-btn" onclick="addToCart('Leapfrog Onesie', 34, 2)">Add Leapfrog — $34</button>
           <div class="exchange-note">$4.95 flat U.S. shipping • Free 30-day size exchanges</div>
         </div>
       </div>
+
       <div class="product-card">
         <div>
           <div class="product-visual" style="background-color: #FDF2E2;" onclick="openQuickView(3)">
@@ -1183,13 +727,13 @@
             <a href="#fit-safety" class="size-guide-link">Size Calculator</a>
           </div>
           <div class="size-row">
-            <button class="size-pill active" onclick="selectSize(3, '6-9M', this)">6–9M</button>
-            <button class="size-pill" onclick="selectSize(3, '9-12M', this)">9–12M</button>
-            <button class="size-pill" onclick="selectSize(3, '12-18M', this)">12–18M</button>
+            <button type="button" class="size-pill active" onclick="selectSize(3, '6-9M', this)">6–9M</button>
+            <button type="button" class="size-pill" onclick="selectSize(3, '9-12M', this)">9–12M</button>
+            <button type="button" class="size-pill" onclick="selectSize(3, '12-18M', this)">12–18M</button>
           </div>
         </div>
         <div>
-          <button class="add-btn" onclick="addToCart('Little Lion Onesie', 34, 3)">Add Little Lion — $34</button>
+          <button type="button" class="add-btn" onclick="addToCart('Little Lion Onesie', 34, 3)">Add Little Lion — $34</button>
           <div class="exchange-note">$4.95 flat U.S. shipping • Free 30-day size exchanges</div>
         </div>
       </div>
@@ -1222,41 +766,48 @@
             <a href="#fit-safety" class="size-guide-link">Size Calculator</a>
           </div>
           <div class="size-row">
-            <button class="size-pill active" onclick="selectSize(4, '6-9M', this)">6–9M</button>
-            <button class="size-pill" onclick="selectSize(4, '9-12M', this)">9–12M</button>
-            <button class="size-pill" onclick="selectSize(4, '12-18M', this)">12–18M</button>
+            <button type="button" class="size-pill active" onclick="selectSize(4, '6-9M', this)">6–9M</button>
+            <button type="button" class="size-pill" onclick="selectSize(4, '9-12M', this)">9–12M</button>
+            <button type="button" class="size-pill" onclick="selectSize(4, '12-18M', this)">12–18M</button>
           </div>
         </div>
         <div>
-          <button class="add-btn" onclick="addToCart('Dino Explorer Onesie', 36, 4)">Add Dino Explorer — $36</button>
+          <button type="button" class="add-btn" onclick="addToCart('Dino Explorer Onesie', 36, 4)">Add Dino Explorer — $36</button>
           <div class="exchange-note">$4.95 flat U.S. shipping • Free 30-day size exchanges</div>
         </div>
       </div>
     </div>
   </section>
+
   <section id="fit-safety" class="section reveal" style="padding-top: 10px;">
     <div class="section-header">
-      <h2>Engineered Fit &amp; Real-Life Parent Specs</h2>
-      <p>Use the size finder below so the sewn-in knee pads align right over your baby's knees without overheating or bunching.</p>
+      <h2>Quick Baby Size Finder &amp; Parent Specs</h2>
+      <p>Pop in your baby's height or weight below—we will instantly match their exact knee-pad fit and show you the animals ready in that size.</p>
     </div>
 
     <div class="fit-safety-grid">
       <div class="info-panel">
-        <h3>Interactive Baby Size Finder</h3>
+        <h3>Fun Baby Size Finder</h3>
         <div class="calc-box">
-          <div class="calc-title">Enter your baby's height &amp; weight to highlight their best knee alignment:</div>
+          <div class="calc-title">Type your baby's numbers to see their exact size pop up:</div>
           <div class="calc-inputs">
             <div>
-              <label for="babyHeight">Length / Height (in)</label>
+              <label for="babyHeight">Height / Length (in)</label>
               <input type="number" id="babyHeight" step="0.5" min="22" max="36" placeholder="e.g. 29" />
             </div>
             <div>
               <label for="babyWeight">Weight (lbs)</label>
               <input type="number" id="babyWeight" step="0.5" min="12" max="32" placeholder="e.g. 21" />
             </div>
-            <button type="button" class="calc-btn" onclick="calculateBabySize()">Find Fit</button>
+            <button type="button" class="calc-btn" onclick="calculateBabySize()">Find My Fit!</button>
           </div>
-          <div class="calc-result" id="calcResult"></div>
+
+          <div class="calc-result-card" id="calcResultCard">
+            <span class="calc-result-badge" id="calcBadge">EXACT FIT MATCH</span>
+            <h4 id="calcHeading">Oh! You need size 9–12 Months!</h4>
+            <p id="calcSubtext">Choose from any of these options below to add your favorite animal in that exact fit:</p>
+            <div class="calc-quick-picks" id="calcQuickPicks"></div>
+          </div>
         </div>
 
         <table class="size-table">
@@ -1311,14 +862,13 @@
       </div>
     </div>
   </section>
-
   <section id="inspector" class="section reveal" style="padding-top: 10px;">
     <div class="inspector-card">
       <div>
         <span class="mockup-tag">3-LAYER KNEE PROTECTION SYSTEM</span>
         <h3 style="font-size: 1.65rem; margin-bottom: 10px;">Click Any Layer to Inspect Our Knee-Pad Build</h3>
         <p style="color: var(--text-muted); font-size: 0.95rem;">
-          Unlike strap-on knee pads that dig into chubby baby thighs or twist around ankles, Paddy Grips quilts three lightweight layers directly into the knee panel.
+          Unlike strap-on knee pads that dig into chubby baby thighs or twist around ankles, Paddy Grips quilts three lightweight layers directly into the knee panel to protect developing joints.
         </p>
         <div class="layer-tabs">
           <button type="button" class="layer-tab active" onclick="selectPadLayer(1, this)">1. Silicone Grip Dots</button>
@@ -1344,54 +894,13 @@
           </div>
           <div class="layer-pill" id="pill-layer-2" onclick="selectPadLayer(2)">
             <strong>Layer 2: 6mm Flexible Foam Core</strong>
-            <span>Shock Absorption</span>
+            <span>Joint Cushioning</span>
           </div>
           <div class="layer-pill" id="pill-layer-3" onclick="selectPadLayer(3)">
             <strong>Layer 3: Soft 180 GSM Cotton</strong>
             <span>Next to Baby's Skin</span>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div id="simulator" class="sim-card">
-      <div class="sim-header">
-        <div>
-          <span class="bundle-badge" style="margin-bottom:8px;">Interactive Floor Test</span>
-          <h3 style="font-size: 1.55rem;">Hardwood &amp; Tile Traction Simulator</h3>
-        </div>
-        <div class="sim-toggle-group">
-          <button type="button" class="sim-toggle active" onclick="setFloorType('hardwood', this)">Slick Hardwood</button>
-          <button type="button" class="sim-toggle" onclick="setFloorType('tile', this)">Porcelain Tile</button>
-          <button type="button" class="sim-toggle" onclick="setFloorType('laminate', this)">Smooth Laminate</button>
-        </div>
-      </div>
-
-      <div class="sim-track-box">
-        <div class="lane-row">
-          <div class="lane-label">
-            <span>Paddy Grips Onesie (6mm Pad + Silicone Dots)</span>
-            <span id="paddyMetric" style="color: #8CE0B0;">98% Push-Off Traction</span>
-          </div>
-          <div class="lane-rail">
-            <div class="crawler-puck puck-paddy" id="paddyPuck">Paddy Grips Crawler →</div>
-          </div>
-        </div>
-
-        <div class="lane-row">
-          <div class="lane-label">
-            <span>Standard Cotton Onesie (No Knee Grip)</span>
-            <span id="regMetric" style="color: #F4A28C;">Slips Backward on Push-Off</span>
-          </div>
-          <div class="lane-rail">
-            <div class="crawler-puck puck-regular" id="regPuck">Regular Onesie</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sim-action-row">
-        <span class="sim-status" id="simStatus">Click "Test Crawl Push-Off" to compare traction on Slick Hardwood.</span>
-        <button type="button" class="bundle-btn" onclick="runCrawlSim()">Test Crawl Push-Off</button>
       </div>
     </div>
 
@@ -1411,7 +920,7 @@
         </thead>
         <tbody>
           <tr>
-            <td>Built-In Knee Cushioning</td>
+            <td>Built-In Joint Cushioning</td>
             <td>6mm Quilted Foam</td>
             <td>None</td>
             <td>Bulky / Tight Elastic</td>
@@ -1448,27 +957,27 @@
   <section id="story" class="section reveal">
     <div class="founder-box">
       <div>
-        <span class="mockup-tag">OUR FOUNDER &amp; SAFETY STORY</span>
-        <h3 style="font-size: 1.55rem;">Engineered by Parents Who Scrutinize Every Label</h3>
+        <span class="mockup-tag">OUR MISSION • HEALTHY KNEES FOR LIFE</span>
+        <h3 style="font-size: 1.55rem;">Helping Parents Protect Developing Knees Before Joint Problems Start</h3>
         <p>
-          Paddy Grips started when our own crawler kept slipping backward on hardwood floors while strap-on knee pads twisted around his ankles and left red elastic marks. We partnered with infant apparel makers to build a hoodless, flat-backed, breathable 180 GSM onesie with quilted knee cushioning and food-grade silicone traction sewn right in—so babies explore safely and parents skip the struggle.
+          Paddy Grips was created with a simple mission: help parents give their babies a safer, gentler start on today's hard wood, tile, and laminate floors. Infant knees absorb thousands of repetitive impacts during the crawling months—so we sewed shock-absorbing 6mm cushioning and slip-stopping silicone traction directly into playful, hoodless animal onesies to reduce early joint stress and help prevent bad knees as kids grow up.
         </p>
       </div>
       <div class="cert-badges" style="margin-top:0;">
+        <span class="cert-badge">Early Joint Protection</span>
         <span class="cert-badge">100% Hoodless Design</span>
-        <span class="cert-badge">Flat-Back Car Seat Safe</span>
         <span class="cert-badge">Free 30-Day Size Exchanges</span>
       </div>
     </div>
 
     <div class="testing-grid">
       <div class="testing-card">
-        <h4>Tested on Real Hardwood, Tile &amp; Laminate</h4>
-        <p>Every grip pattern is tested across smooth oak planks, glazed kitchen tile, and low-pile rugs to give crawlers reliable push-off without tripping.</p>
+        <h4>Cushions Thousands of Hard-Floor Impacts</h4>
+        <p>Soft 6mm quilted foam absorbs repetitive pressure on oak planks, porcelain tile, and laminate—protecting growing knees during active crawling sprints.</p>
       </div>
       <div class="testing-card">
         <h4>Safe for Teething Crawlers &amp; Floor Naps</h4>
-        <p>Zero hoods, zero loose buttons, and double-stitched pull-tested ears ensure complete peace of mind when your baby rolls onto their back or naps after play.</p>
+        <p>Zero hoods, zero loose buttons, and double-stitched pull-tested ears give parents peace of mind when baby rolls onto their back or naps after play.</p>
       </div>
       <div class="testing-card">
         <h4>Built for Real Laundry Cycles</h4>
@@ -1478,9 +987,9 @@
 
     <div class="vip-box">
       <div>
-        <span class="bundle-badge">First Batch Access</span>
+        <span class="bundle-badge">Parent Welcome Offer</span>
         <h3 style="font-size: 1.38rem; margin-bottom: 4px;">Get 10% Off Your First Paddy Grips Order</h3>
-        <p style="font-size: 0.92rem; color: #E3EFE8;">Join our parent list for early restock alerts, new animal drops, and an instant welcome code (<strong>CRAWL10</strong>).</p>
+        <p style="font-size: 0.92rem; color: #E3EFE8;">Join our parent list for restock alerts, new animal drops, and an instant welcome code (<strong>CRAWL10</strong>).</p>
       </div>
       <form class="vip-form" onsubmit="handleVipSignup(event)">
         <input type="email" id="vipEmail" required placeholder="Enter parent email..." />
@@ -1494,6 +1003,15 @@
       <h2>Parent Care, Laundry &amp; Safety FAQ</h2>
     </div>
     <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+          <span>How does Paddy Grips help protect my child's knees as they grow?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Crawling babies take thousands of steps directly on their knees across unforgiving hardwood, tile, and laminate floors. Our 6mm shock-absorbing foam core cushions every impact while our food-grade silicone grips prevent painful twisting slips—supporting healthy, stress-free joint development early on.
+        </div>
+      </div>
       <div class="faq-item">
         <button type="button" class="faq-question" onclick="toggleFaq(this)">
           <span>Can I wash Paddy Grips in warm water with stain removers?</span>
@@ -1519,15 +1037,6 @@
         </button>
         <div class="faq-answer">
           Our covered nickel-free zipper opens both from the top down (for easy dressing) and from the ankle up—so you can unzip just the legs at 2:00 AM without exposing your baby's chest to cold air.
-        </div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          <span>What if the knee pads don't line up with my baby's knees?</span>
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Every order includes free size exchanges within 30 days. Just reach out with your order number and we will send the next size up or down so the 6mm pads sit right over their knees.
         </div>
       </div>
     </div>
@@ -1590,7 +1099,6 @@
       </div>
     </div>
   </section>
-
 
   <div class="cart-overlay" id="cartOverlay" onclick="closeCartOnOutside(event)">
     <div class="cart-drawer">
@@ -1662,7 +1170,7 @@
     <div class="footer-grid">
       <div>
         <h4>Paddy Grips</h4>
-        <p>Hoodless, flat-backed animal crawling onesies with sewn-in 6mm knee cushioning and food-grade silicone traction grips.</p>
+        <p>Hoodless, flat-backed animal crawling onesies engineered to protect developing knees on hard floors.</p>
       </div>
       <div>
         <h4>Animal Collection</h4>
@@ -1673,7 +1181,7 @@
       </div>
       <div>
         <h4>Fit &amp; Support</h4>
-        <a href="#fit-safety">Interactive Size Calculator</a>
+        <a href="#fit-safety">Fun Baby Size Finder</a>
         <a href="#inspector">3-Layer Knee-Pad Tech</a>
         <a href="#faq">Laundry &amp; Safety FAQ</a>
         <a href="#contact">support@paddygrips.com</a>
@@ -1729,7 +1237,7 @@
     const PRODUCT_SPECS = {
       1: {
         title: "Cozy Bear Crawling Onesie — Full Specs",
-        desc: "Designed for active crawlers on slick floors without hoods or bulky back attachments.",
+        desc: "Designed to protect growing knees on slick floors without hoods or bulky back attachments.",
         bullets: [
           "100% hoodless crew neckline with covered nickel-free 2-way zipper",
           "Double-stitched shoulder bear ears pull-tested for teething safety",
@@ -1768,7 +1276,6 @@
         ]
       }
     };
-
     const PAD_LAYERS = {
       1: {
         title: "Outer Layer: Food-Grade Silicone Traction Dots",
@@ -1776,7 +1283,7 @@
       },
       2: {
         title: "Middle Layer: 6mm Flexible Impact Foam Core",
-        desc: "Lightweight, EVA-free cushioning absorbs hard floor pressure while bending effortlessly as your baby's knees flex during crawling and cruising."
+        desc: "Lightweight, EVA-free cushioning absorbs repetitive hard-floor impact to protect developing joints while bending effortlessly as your baby crawls."
       },
       3: {
         title: "Inner Layer: Breathable 180 GSM Combed Cotton",
@@ -1791,7 +1298,7 @@
       },
       terms: {
         title: "Terms of Service",
-        body: "By placing an order on Paddy Grips, you agree to our standard store terms. All garment measurements and age ranges are provided as guidance; please use our Height & Weight Size Calculator or contact support@paddygrips.com for fit assistance."
+        body: "By placing an order on Paddy Grips, you agree to our standard store terms. All garment measurements and age ranges are provided as guidance; please use our Baby Size Finder or contact support@paddygrips.com for fit assistance."
       },
       shipping: {
         title: "Shipping Policy",
@@ -1803,7 +1310,6 @@
       }
     };
 
-    let currentFloor = "hardwood";
     let promoDiscountPct = 0;
     const selectedSizes = { 1: "6-9M", 2: "6-9M", 3: "6-9M", 4: "6-9M" };
     let cart = [];
@@ -1922,21 +1428,47 @@
     function calculateBabySize() {
       const h = parseFloat(document.getElementById("babyHeight").value);
       const w = parseFloat(document.getElementById("babyWeight").value);
-      const resEl = document.getElementById("calcResult");
+      const card = document.getElementById("calcResultCard");
+      const picksEl = document.getElementById("calcQuickPicks");
       document.querySelectorAll(".size-table tr").forEach(function(r) { r.classList.remove("highlight-row"); });
+
       if (!h && !w) {
-        resEl.style.display = "block";
-        resEl.textContent = "Enter your baby's height or weight above to see their recommended size.";
+        card.style.display = "block";
+        document.getElementById("calcBadge").textContent = "QUICK TIP";
+        document.getElementById("calcHeading").textContent = "Pop in your baby's height or weight!";
+        document.getElementById("calcSubtext").textContent = "Enter even one number above and we will show you the exact size to pick.";
+        picksEl.innerHTML = "";
         return;
       }
+
       let rec = "9-12M";
       let label = "9–12 Months";
       if ((h && h <= 28.5) || (!h && w <= 20)) { rec = "6-9M"; label = "6–9 Months"; }
       else if ((h && h > 30.5) || (!h && w > 23.5)) { rec = "12-18M"; label = "12–18 Months"; }
+
       document.getElementById("row-" + rec).classList.add("highlight-row");
-      resEl.style.display = "block";
-      resEl.textContent = "Recommended Fit: " + label + " — highlighted in the chart below for optimal knee-pad alignment.";
+      card.style.display = "block";
+      document.getElementById("calcBadge").textContent = "EXACT KNEE-PAD MATCH";
+      document.getElementById("calcHeading").textContent = "Oh! You need size " + label + "!";
+      document.getElementById("calcSubtext").textContent = "Choose from these options below to add your favorite animal in " + label + " right now:";
+
+      const options = [
+        { id: 1, name: "Cozy Bear Onesie", label: "+ Cozy Bear ($34)", price: 34 },
+        { id: 2, name: "Leapfrog Onesie", label: "+ Leapfrog ($34)", price: 34 },
+        { id: 3, name: "Little Lion Onesie", label: "+ Little Lion ($34)", price: 34 },
+        { id: 4, name: "Dino Explorer Onesie", label: "+ Dino Explorer ($36)", price: 36 }
+      ];
+      picksEl.innerHTML = "";
+      options.forEach(function(opt) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-pick-btn";
+        btn.textContent = opt.label;
+        btn.onclick = function() { addToCart(opt.name, opt.price, opt.id, rec); };
+        picksEl.appendChild(btn);
+      });
     }
+
     function selectPadLayer(num, tabBtn) {
       document.getElementById("layerTitle").textContent = PAD_LAYERS[num].title;
       document.getElementById("layerDesc").textContent = PAD_LAYERS[num].desc;
@@ -1945,29 +1477,6 @@
       else { document.querySelectorAll(".layer-tab")[num - 1].classList.add("active"); }
       document.querySelectorAll(".layer-pill").forEach(function(p) { p.classList.remove("active-layer"); });
       document.getElementById("pill-layer-" + num).classList.add("active-layer");
-    }
-
-    function setFloorType(floor, btn) {
-      currentFloor = floor;
-      document.querySelectorAll(".sim-toggle").forEach(function(b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      document.getElementById("paddyPuck").style.transform = "translateX(0px)";
-      document.getElementById("regPuck").style.transform = "translateX(0px)";
-      const label = floor.charAt(0).toUpperCase() + floor.slice(1);
-      document.getElementById("simStatus").textContent = "Ready to test crawl push-off on " + label + " flooring.";
-    }
-
-    function runCrawlSim() {
-      const paddy = document.getElementById("paddyPuck");
-      const reg = document.getElementById("regPuck");
-      paddy.style.transform = "translateX(0px)";
-      reg.style.transform = "translateX(0px)";
-      setTimeout(function() {
-        paddy.style.transform = "translateX(190px)";
-        reg.style.transform = "translateX(32px)";
-        document.getElementById("simStatus").textContent =
-          "Result on " + currentFloor + ": Paddy Grips anchors the knee push forward while standard cotton slips after 2 inches.";
-      }, 80);
     }
 
     function openQuickView(id) {
@@ -1986,7 +1495,7 @@
 
     function openPolicy(key) {
       document.getElementById("policyTitle").textContent = POLICIES[key].title;
-      document.getElementById("policyBody").innerHTML = POLICIES[key].body;
+      document.getElementById("policyBody").textContent = POLICIES[key].body;
       document.getElementById("policyModal").classList.add("open");
     }
 
@@ -2065,4 +1574,3 @@
 
 </body>
 </html>
-
