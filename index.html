@@ -3,129 +3,1103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paddy Grips | Official Site</title>
+  <title>Paddy Grips | Safe, Easy-Hold Grips for Newborns & Toddlers</title>
   <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-white: #FFFFFF;
+      --bg-sand: #F2ECE4;
+      --primary-sage: #48755B;
+      --primary-sage-dark: #365A45;
+      --accent-clay: #D97B59;
+      --accent-sky: #6A9AB0;
+      --text-dark: #25292A;
+      --text-muted: #5F6769;
+      --border-soft: #E5DFD6;
+      --shadow-soft: 0 12px 30px rgba(37, 41, 42, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #0b0f14;
-      color: #f3f6fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
       line-height: 1.6;
     }
+
+    .announcement-bar {
+      background-color: var(--primary-sage);
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      letter-spacing: 0.3px;
+    }
+
     header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 8%;
-      border-bottom: 1px solid #1e293b;
     }
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #38bdf8;
-    }
-    nav a {
-      color: #cbd5e1;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-      margin-left: 24px;
+      color: var(--text-dark);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background-color: var(--primary-sage);
+      color: white;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary-sage);
+    }
+
+    .cart-btn {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      color: var(--text-dark);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--primary-sage);
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      background-color: var(--accent-clay);
+      color: white;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 70px 6% 60px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-sand);
+      color: var(--primary-sage-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.1rem;
+      line-height: 1.12;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-sage);
+      color: white;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-sage-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      text-decoration: none;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 1rem;
+      border: 1px solid var(--border-soft);
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-dark);
+    }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
       font-weight: 500;
     }
-    .hero {
+
+    .stars {
+      color: #E09F3E;
+      letter-spacing: 2px;
+    }
+
+    .hero-showcase {
+      background: linear-gradient(145deg, #EFE9E0, #E3D9CC);
+      border-radius: 28px;
+      padding: 36px;
+      position: relative;
+      box-shadow: var(--shadow-soft);
       text-align: center;
-      padding: 100px 8% 80px;
-      max-width: 850px;
-      margin: 0 auto;
+      border: 1px solid var(--border-soft);
     }
-    .badge {
+
+    .mockup-card {
+      background-color: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .mockup-tag {
       display: inline-block;
-      background: #1e293b;
-      color: #38bdf8;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: 3rem;
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-    .hero p {
-      color: #94a3b8;
-      font-size: 1.15rem;
-      margin-bottom: 32px;
-    }
-    .btn {
-      display: inline-block;
-      background: #38bdf8;
-      color: #0b0f14;
-      padding: 14px 28px;
-      border-radius: 8px;
+      background: #E8F2EC;
+      color: var(--primary-sage-dark);
+      font-size: 0.78rem;
       font-weight: 700;
-      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      padding: 40px 8% 80px;
-      max-width: 1100px;
+
+    .floating-note {
+      margin-top: 18px;
+      background-color: var(--bg-white);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border-soft);
+    }
+
+    .trust-strip {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 28px 6%;
+    }
+
+    .trust-grid {
+      max-width: 1150px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      text-align: center;
     }
-    .card {
-      background: #131a24;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
+
+    .trust-item h4 {
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .trust-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 6%;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2.3rem;
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-visual {
+      height: 210px;
+      border-radius: var(--radius-md);
+      background-color: #E8F2EC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      transition: background-color 0.3s ease;
+    }
+
+    .age-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: var(--text-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .product-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .product-title-row h3 {
+      font-size: 1.2rem;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-sage-dark);
+    }
+
+    .product-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .swatch-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 0 0 1px #CBD5E1;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 2px var(--text-dark);
+      transform: scale(1.12);
+    }
+
+    .add-btn {
+      width: 100%;
+      background-color: var(--text-dark);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .add-btn:hover {
+      background-color: var(--primary-sage);
+    }
+
+    .stages-box {
+      background-color: var(--bg-sand);
+      border-radius: 28px;
+      padding: 56px 6%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .stage-card {
+      background-color: var(--bg-white);
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+    }
+
+    .stage-pill {
+      display: inline-block;
+      background-color: var(--bg-cream);
+      color: var(--accent-clay);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .stage-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .stage-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .review-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
       padding: 28px;
     }
-    .card h3 {
-      margin-bottom: 10px;
-      color: #38bdf8;
+
+    .review-card p {
+      font-size: 0.96rem;
+      margin: 12px 0 16px;
+      color: var(--text-dark);
     }
-    .card p {
-      color: #94a3b8;
+
+    .reviewer {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px;
+      color: var(--text-muted);
       font-size: 0.95rem;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(37, 41, 42, 0.45);
+      z-index: 200;
+      justify-content: flex-end;
+    }
+
+    .cart-overlay.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--bg-white);
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 18px;
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      background-color: #25292A;
+      color: #E5DFD6;
+      padding: 60px 6% 36px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    footer h4 {
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    footer p, footer a {
+      color: #B6B0A6;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #3A3F40;
+      padding-top: 24px;
+      font-size: 0.85rem;
+      color: #8E8980;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+      }
+      .hero p {
+        margin: 0 auto 28px;
+      }
+      .hero-actions, .hero-proof {
+        justify-content: center;
+      }
+      nav {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.35rem;
+      }
     }
   </style>
 </head>
 <body>
 
+  <div class="announcement-bar">
+    Free U.S. Shipping on Orders $35+ • 100% Food-Grade, BPA-Free Silicone
+  </div>
+
   <header>
-    <div class="logo">PADDY GRIPS</div>
+    <a href="#" class="brand">
+      <div class="brand-icon">P</div>
+      <span class="brand-name">Paddy Grips</span>
+    </a>
     <nav>
-      <a href="#features">Features</a>
-      <a href="#products">Products</a>
-      <a href="#contact">Contact</a>
+      <a href="#shop">Shop Grips</a>
+      <a href="#stages">Ages 0–3</a>
+      <a href="#reviews">Parent Reviews</a>
+      <a href="#faq">Safety & FAQ</a>
     </nav>
+    <button class="cart-btn" onclick="toggleCart()">
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
   </header>
 
   <section class="hero">
-    <div class="badge">NEW LAUNCH</div>
-    <h1>Built for Maximum Control & Comfort.</h1>
-    <p>Welcome to the official Paddy Grips starter build. Next, we will customize every section, color, and product photo for your client.</p>
-    <a href="#products" class="btn">Explore Grips</a>
+    <div>
+      <div class="pill-badge">👶 Designed for Tiny Hands (0–36 Months)</div>
+      <h1>Less Drops. Easier Feeds. More Independence.</h1>
+      <p>
+        Soft, textured silicone grips engineered to help newborns and toddlers hold bottles, sippy cups, and utensils comfortably—without slipping out of little hands.
+      </p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn-primary">Shop Paddy Grips</a>
+        <a href="#stages" class="btn-secondary">Find Your Child's Stage</a>
+      </div>
+      <div class="hero-proof">
+        <span class="stars">★★★★★</span>
+        <span>Loved by 2,400+ parents & pediatric feeding specialists</span>
+      </div>
+    </div>
+
+    <div class="hero-showcase">
+      <div class="mockup-card">
+        <span class="mockup-tag">BESTSELLER • NEWBORN TO TODDLER</span>
+        <svg width="150" height="140" viewBox="0 0 160 150" fill="none" style="display:block; margin: 10px auto 14px;">
+          <rect x="48" y="18" width="64" height="112" rx="28" fill="#48755B"/>
+          <rect x="34" y="48" width="18" height="52" rx="9" fill="#D97B59"/>
+          <rect x="108" y="48" width="18" height="52" rx="9" fill="#D97B59"/>
+          <circle cx="80" cy="58" r="6" fill="#FAF8F5" fill-opacity="0.7"/>
+          <circle cx="80" cy="76" r="6" fill="#FAF8F5" fill-opacity="0.7"/>
+          <circle cx="80" cy="94" r="6" fill="#FAF8F5" fill-opacity="0.7"/>
+        </svg>
+        <h3 style="margin-top: 8px;">Ergonomic Loop-Grip Sleeve</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+          Stretches onto standard bottles & cups in seconds.
+        </p>
+      </div>
+      <div class="floating-note">
+        <span>Dishwasher & Sterilizer Safe</span>
+        <span style="color: var(--primary-sage);">✓ Verified Safe</span>
+      </div>
+    </div>
   </section>
 
-  <section id="features" class="grid">
-    <div class="card">
-      <h3>Pro Texture</h3>
-      <p>Engineered to stay locked in your hands during intense sessions.</p>
+  <div class="trust-strip">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h4>🌿 100% Platinum Silicone</h4>
+        <p>Zero BPA, PVC, latex, or phthalates.</p>
+      </div>
+      <div class="trust-item">
+        <h4>🧼 Top-Rack Dishwasher Safe</h4>
+        <p>Easy to sanitize after messy meals.</p>
+      </div>
+      <div class="trust-item">
+        <h4>🤲 Sensory Ridge Texture</h4>
+        <p>Helps babies build fine motor control.</p>
+      </div>
+      <div class="trust-item">
+        <h4>🛡️ 30-Day Parent Guarantee</h4>
+        <p>Love it or return it hassle-free.</p>
+      </div>
     </div>
-    <div class="card">
-      <h3>Built to Last</h3>
-      <p>Durable materials designed to resist wear, sweat, and slipping.</p>
+  </div>
+
+  <section id="shop" class="section">
+    <div class="section-header">
+      <h2>Shop Paddy Grips</h2>
+      <p>Pick a color swatch below to preview finishes, then add your favorites to the cart.</p>
     </div>
-    <div class="card">
-      <h3>Custom Fit</h3>
-      <p>Precision sizing so every grip feels natural right out of the box.</p>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div>
+          <div class="product-visual" id="visual-1" style="background-color: #E8F2EC;">
+            <span class="age-tag">0–12 Months</span>
+            <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+              <rect x="34" y="18" width="52" height="84" rx="22" fill="#48755B" id="svg-1"/>
+              <circle cx="60" cy="48" r="5" fill="#FFFFFF" fill-opacity="0.75"/>
+              <circle cx="60" cy="64" r="5" fill="#FFFFFF" fill-opacity="0.75"/>
+              <circle cx="60" cy="80" r="5" fill="#FFFFFF" fill-opacity="0.75"/>
+            </svg>
+          </div>
+          <div class="product-title-row">
+            <h3>Newborn Bottle Grip</h3>
+            <span class="price">$16.00</span>
+          </div>
+          <p class="product-desc">
+            Ultra-soft dual-handle sleeve that makes early bottle holding gentle and drop-resistant.
+          </p>
+          <div class="swatch-row">
+            <span class="swatch-label">Color:</span>
+            <button class="swatch active" style="background:#48755B;" onclick="setColor(1, '#48755B', '#E8F2EC', 'Sage', this)"></button>
+            <button class="swatch" style="background:#D97B59;" onclick="setColor(1, '#D97B59', '#FBECE6', 'Terracotta', this)"></button>
+            <button class="swatch" style="background:#6A9AB0;" onclick="setColor(1, '#6A9AB0', '#E7F1F5', 'Cloud Blue', this)"></button>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addToCart('Newborn Bottle Grip', 16, 1)">Add to Cart — $16</button>
+      </div>
+
+      <div class="product-card">
+        <div>
+          <div class="product-visual" id="visual-2" style="background-color: #FBECE6;">
+            <span class="age-tag">6–24 Months</span>
+            <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+              <rect x="28" y="34" width="64" height="52" rx="18" fill="#D97B59" id="svg-2"/>
+              <rect x="16" y="44" width="12" height="32" rx="6" fill="#25292A" fill-opacity="0.2"/>
+              <rect x="92" y="44" width="12" height="32" rx="6" fill="#25292A" fill-opacity="0.2"/>
+            </svg>
+          </div>
+          <div class="product-title-row">
+            <h3>Toddler Cup Band</h3>
+            <span class="price">$14.00</span>
+          </div>
+          <p class="product-desc">
+            Non-slip contoured grip band that fits most toddler sippy cups, straw cups, and snack tumblers.
+          </p>
+          <div class="swatch-row">
+            <span class="swatch-label">Color:</span>
+            <button class="swatch active" style="background:#D97B59;" onclick="setColor(2, '#D97B59', '#FBECE6', 'Terracotta', this)"></button>
+            <button class="swatch" style="background:#48755B;" onclick="setColor(2, '#48755B', '#E8F2EC', 'Sage', this)"></button>
+            <button class="swatch" style="background:#D4A359;" onclick="setColor(2, '#D4A359', '#FAF2E3', 'Oatmeal', this)"></button>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addToCart('Toddler Cup Band', 14, 2)">Add to Cart — $14</button>
+      </div>
+
+      <div class="product-card">
+        <div>
+          <div class="product-visual" id="visual-3" style="background-color: #E7F1F5;">
+            <span class="age-tag">Best Value Bundle</span>
+            <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+              <circle cx="46" cy="60" r="24" fill="#6A9AB0" id="svg-3"/>
+              <circle cx="76" cy="60" r="24" fill="#48755B" fill-opacity="0.85"/>
+            </svg>
+          </div>
+          <div class="product-title-row">
+            <h3>Complete Feeding Set</h3>
+            <span class="price">$38.00</span>
+          </div>
+          <p class="product-desc">
+            Includes 1 Newborn Bottle Grip, 1 Toddler Cup Band, and 2 Chunky Spoon & Fork Grips.
+          </p>
+          <div class="swatch-row">
+            <span class="swatch-label">Color:</span>
+            <button class="swatch active" style="background:#6A9AB0;" onclick="setColor(3, '#6A9AB0', '#E7F1F5', 'Cloud Blue', this)"></button>
+            <button class="swatch" style="background:#48755B;" onclick="setColor(3, '#48755B', '#E8F2EC', 'Sage', this)"></button>
+            <button class="swatch" style="background:#D97B59;" onclick="setColor(3, '#D97B59', '#FBECE6', 'Terracotta', this)"></button>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addToCart('Complete Feeding Set', 38, 3)">Add to Cart — $38</button>
+      </div>
     </div>
   </section>
+
+  <section id="stages" class="section" style="padding-top: 10px;">
+    <div class="stages-box">
+      <div class="stage-card">
+        <span class="stage-pill">STAGE 1 • 0 TO 9 MONTHS</span>
+        <h3>Supported First Holds</h3>
+        <p>
+          Newborns naturally reflex-grasp soft loops. Paddy Grips give tiny fingers an easy anchor point during early bottle feeds without wrist strain.
+        </p>
+      </div>
+      <div class="stage-card">
+        <span class="stage-pill">STAGE 2 • 9 TO 36 MONTHS</span>
+        <h3>Confident Self-Feeding</h3>
+        <p>
+          As toddlers transition to cups and spoons, our high-traction sensory ridges stop slippery spills before they hit the highchair floor.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section id="reviews" class="section">
+    <div class="section-header">
+      <h2>Trusted by Real Parents</h2>
+      <p>See how Paddy Grips help make daily feeding routines calmer and cleaner.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"My 5-month-old started holding her own bottle the very first day we slid the Paddy Grip on. Total game changer for busy mornings."</p>
+        <div class="reviewer">— Sarah M., Mom of 2</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"So soft, zero chemical smell, and they come out of the dishwasher looking brand new. We bought two extra sets for daycare."</p>
+        <div class="reviewer">— Marcus T., Toddler Dad</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"The textured ridges actually stay grippy even when covered in applesauce or milk. Best baby shower gift I've given this year."</p>
+        <div class="reviewer">— Elena R., Pediatric OT</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <h2>Safety & Common Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What materials are Paddy Grips made from?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Every Paddy Grip is crafted from 100% food-grade platinum silicone—completely free of BPA, BPS, PVC, latex, lead, and phthalates.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I clean and sterilize them?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          You can place Paddy Grips on the top rack of your dishwasher, wash them with warm soapy water, or boil or steam sterilize them safely.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Will they fit the bottles and cups we already own?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Yes! Our flexible silicone design stretches comfortably to fit standard narrow and wide-neck baby bottles as well as most toddler sippy cups.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCartOnOutside(event)">
+    <div class="cart-drawer">
+      <div>
+        <div class="cart-header">
+          <h3>Your Cart</h3>
+          <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Your cart is empty. Add a Paddy Grip to test checkout!</p>
+        </div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <button class="btn-primary" style="width: 100%;" onclick="checkoutDemo()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Paddy Grips</h4>
+        <p>Thoughtfully designed silicone grips helping newborns and toddlers hold, sip, and self-feed with confidence.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#shop">Newborn Bottle Grip</a>
+        <a href="#shop">Toddler Cup Band</a>
+        <a href="#shop">Complete Feeding Set</a>
+      </div>
+      <div>
+        <h4>Parent Care</h4>
+        <a href="#faq">Material Safety</a>
+        <a href="#faq">Cleaning Guide</a>
+        <a href="#reviews">Parent Reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Paddy Grips. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const selectedColors = {
+      1: 'Sage',
+      2: 'Terracotta',
+      3: 'Cloud Blue'
+    };
+
+    let cart = [];
+
+    function setColor(productId, hexColor, bgTint, colorName, btnElement) {
+      selectedColors[productId] = colorName;
+      document.getElementById('svg-' + productId).setAttribute('fill', hexColor);
+      document.getElementById('visual-' + productId).style.backgroundColor = bgTint;
+
+      const siblings = btnElement.parentElement.querySelectorAll('.swatch');
+      siblings.forEach(function(s) {
+        s.classList.remove('active');
+      });
+      btnElement.classList.add('active');
+    }
+
+    function addToCart(name, price, productId) {
+      const color = selectedColors[productId];
+      const itemTitle = name + ' (' + color + ')';
+      const existing = cart.find(function(item) {
+        return item.title === itemTitle;
+      });
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ title: itemTitle, price: price, qty: 1 });
+      }
+
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const itemsEl = document.getElementById('cartItems');
+      const subtotalEl = document.getElementById('cartSubtotal');
+
+      const totalQty = cart.reduce(function(sum, item) {
+        return sum + item.qty;
+      }, 0);
+      const totalPrice = cart.reduce(function(sum, item) {
+        return sum + item.price * item.qty;
+      }, 0);
+
+      countEl.textContent = totalQty;
+      subtotalEl.textContent = '$' + totalPrice.toFixed(2);
+      itemsEl.innerHTML = '';
+
+      if (cart.length === 0) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.style.color = 'var(--text-muted)';
+        emptyMsg.style.fontSize = '0.95rem';
+        emptyMsg.textContent = 'Your cart is empty. Add a Paddy Grip to test checkout!';
+        itemsEl.appendChild(emptyMsg);
+        return;
+      }
+
+      cart.forEach(function(item, idx) {
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+
+        const info = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = item.title;
+
+        const sub = document.createElement('div');
+        sub.style.fontSize = '0.85rem';
+        sub.style.color = 'var(--text-muted)';
+        sub.textContent = 'Qty: ' + item.qty + ' × $' + item.price;
+
+        info.appendChild(title);
+        info.appendChild(sub);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'Remove';
+        removeBtn.style.background = 'none';
+        removeBtn.style.border = 'none';
+        removeBtn.style.color = '#D97B59';
+        removeBtn.style.fontWeight = '700';
+        removeBtn.style.cursor = 'pointer';
+        removeBtn.onclick = function() {
+          removeFromCart(idx);
+        };
+
+        row.appendChild(info);
+        row.appendChild(removeBtn);
+        itemsEl.appendChild(row);
+      });
+    }
+
+    function toggleCart(forceOpen) {
+      const overlay = document.getElementById('cartOverlay');
+      if (forceOpen === true) {
+        overlay.classList.add('open');
+      } else {
+        overlay.classList.toggle('open');
+      }
+    }
+
+    function closeCartOnOutside(event) {
+      if (event.target.id === 'cartOverlay') {
+        toggleCart();
+      }
+    }
+
+    function checkoutDemo() {
+      if (cart.length === 0) {
+        alert('Add a Paddy Grip to your cart first!');
+        return;
+      }
+      alert('Checkout preview ready! Next, we can connect your client’s real Stripe or Shopify checkout link here.');
+    }
+
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(el) {
+        el.classList.remove('open');
+        el.querySelector('span:last-child').textContent = '+';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        button.querySelector('span:last-child').textContent = '−';
+      }
+    }
+  </script>
 
 </body>
 </html>
