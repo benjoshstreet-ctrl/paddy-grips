@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paddy Grips | Hoodless Animal Crawling Onesies for Healthy Growing Knees</title>
+  <title>Paddy Grips | Animal Crawling Onesies with Built-In Knee Grips</title>
   <style>
     @import url('https://googleapis.com');
 
     :root {
-      --bg-cream: #FBF8F3;
+      --bg-cream: #FCF8F2;
       --bg-white: #FFFFFF;
-      --bg-sand: #F3ECE1;
-      --primary-forest: #3E6B52;
-      --primary-forest-dark: #264433;
-      --primary-forest-light: #E7F2EC;
-      --accent-honey: #E09132;
-      --accent-honey-light: #FDF3E2;
-      --accent-terracotta: #D46A4E;
-      --text-dark: #1E2321;
-      --text-muted: #58605E;
-      --border-soft: #E5DEC9;
-      --shadow-sm: 0 6px 18px rgba(30, 35, 33, 0.05);
-      --shadow-md: 0 16px 38px rgba(30, 35, 33, 0.08);
-      --shadow-lg: 0 26px 54px rgba(30, 35, 33, 0.14);
-      --radius-xl: 28px;
-      --radius-lg: 20px;
+      --bg-sand: #F4ECE0;
+      --primary-forest: #35684E;
+      --primary-forest-dark: #224634;
+      --primary-forest-light: #E6F3EC;
+      --accent-honey: #F2A33C;
+      --accent-honey-light: #FFF4E2;
+      --accent-terracotta: #E06B50;
+      --text-dark: #1C221F;
+      --text-muted: #58615D;
+      --border-soft: #E6DEC8;
+      --shadow-sm: 0 6px 18px rgba(28, 34, 31, 0.05);
+      --shadow-md: 0 16px 38px rgba(28, 34, 31, 0.08);
+      --shadow-lg: 0 26px 54px rgba(28, 34, 31, 0.14);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
       --radius-md: 14px;
       --radius-pill: 999px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -37,8 +37,11 @@
     }
     body {
       background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(242, 163, 60, 0.11) 0%, transparent 28%),
+        radial-gradient(circle at 92% 16%, rgba(53, 104, 78, 0.09) 0%, transparent 32%);
       color: var(--text-dark);
-      line-height: 1.6;
+      line-height: 1.55;
       overflow-x: hidden;
     }
     h1, h2, h3, h4, .brand-name, .price {
@@ -47,307 +50,1105 @@
     }
 
     @keyframes floatBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    @keyframes earWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      75% { transform: rotate(6deg); }
     }
     @keyframes gripPulse {
       0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.25); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 1; }
     }
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .announcement-bar {
       background: linear-gradient(90deg, var(--primary-forest-dark), var(--primary-forest), var(--primary-forest-dark));
-      color: #FFFFFF; font-size: 0.83rem; font-weight: 700; padding: 10px 0; overflow: hidden; white-space: nowrap;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
     }
-    .marquee-track { display: inline-block; animation: marqueeScroll 26s linear infinite; }
-    .marquee-track span { margin: 0 28px; }
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track span {
+      margin: 0 24px;
+    }
 
     header {
-      position: sticky; top: 0; z-index: 120; background-color: rgba(251, 248, 243, 0.92);
-      backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft);
-      padding: 14px 6%; display: flex; justify-content: space-between; align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background-color: rgba(252, 248, 242, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text-dark); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
     .brand-icon {
-      width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-forest), var(--primary-forest-dark));
-      color: #FFFFFF; border-radius: 12px; display: grid; place-items: center; box-shadow: var(--shadow-sm);
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary-forest), var(--primary-forest-dark));
+      color: #FFFFFF;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease);
     }
-    .brand-name { font-size: 1.45rem; font-weight: 800; }
-    .brand-sub { display: block; font-size: 0.66rem; font-weight: 800; color: var(--primary-forest); text-transform: uppercase; letter-spacing: 0.9px; margin-top: -4px; }
+    .brand:hover .brand-icon {
+      transform: rotate(-6deg) scale(1.05);
+    }
+    .brand-name {
+      font-size: 1.48rem;
+      font-weight: 800;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--primary-forest);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      margin-top: -4px;
+    }
 
-    nav { display: flex; gap: 24px; align-items: center; }
-    nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.92rem; transition: color 0.2s; }
-    nav a:hover { color: var(--primary-forest); }
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.91rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: var(--primary-forest);
+    }
 
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
     .cart-btn {
-      background: var(--bg-white); border: 1px solid var(--border-soft); color: var(--text-dark);
-      padding: 10px 18px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.9rem;
-      cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow-sm);
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      color: var(--text-dark);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
       transition: transform 0.2s var(--ease), border-color 0.2s;
     }
-    .cart-btn:hover { border-color: var(--primary-forest); transform: translateY(-2px); }
-    .cart-count { background: var(--accent-terracotta); color: #FFFFFF; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: var(--radius-pill); }
-    .mobile-menu-btn { display: none; background: var(--bg-white); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 11px; font-size: 1.15rem; cursor: pointer; }
+    .cart-btn:hover {
+      border-color: var(--primary-forest);
+      transform: translateY(-2px);
+    }
+    .cart-count {
+      background: var(--accent-terracotta);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
 
     .hero {
-      max-width: 1220px; margin: 0 auto; padding: 58px 6% 52px;
-      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 54px 6% 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
     }
     .pill-badge {
-      display: inline-flex; align-items: center; gap: 8px; background: var(--bg-sand);
-      color: var(--primary-forest-dark); font-weight: 700; font-size: 0.83rem;
-      padding: 8px 16px; border-radius: var(--radius-pill); margin-bottom: 18px; border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-white);
+      color: var(--primary-forest-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
     }
-    .hero h1 { font-size: 3.15rem; line-height: 1.08; margin-bottom: 18px; }
-    .hero h1 span { color: var(--primary-forest); }
-    .hero p { font-size: 1.06rem; color: var(--text-muted); margin-bottom: 26px; max-width: 550px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .hero h1 {
+      font-size: 3.15rem;
+      line-height: 1.07;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      color: var(--primary-forest);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
 
     .btn-primary {
-      background: var(--primary-forest); color: #FFFFFF; text-decoration: none; padding: 15px 30px;
-      border-radius: var(--radius-pill); font-weight: 700; font-size: 0.98rem; border: none; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(62, 107, 82, 0.25); transition: transform 0.2s var(--ease), background 0.2s;
+      background: linear-gradient(135deg, var(--primary-forest), var(--primary-forest-dark));
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(53, 104, 78, 0.25);
+      transition: transform 0.2s var(--ease);
     }
-    .btn-primary:hover { background: var(--primary-forest-dark); transform: translateY(-2px); }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
     .btn-secondary {
-      background: var(--bg-white); color: var(--text-dark); text-decoration: none; padding: 15px 26px;
-      border-radius: var(--radius-pill); font-weight: 700; font-size: 0.98rem; border: 1px solid var(--border-soft);
-      cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s;
+      background: var(--bg-white);
+      color: var(--text-dark);
+      text-decoration: none;
+      padding: 15px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), border-color 0.2s;
     }
-    .btn-secondary:hover { border-color: var(--text-dark); transform: translateY(-2px); }
-    .hero-proof { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.87rem; color: var(--text-muted); font-weight: 600; }
-    .proof-item { display: flex; align-items: center; gap: 6px; }
+    .btn-secondary:hover {
+      border-color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .hero-showcase {
-      background: linear-gradient(145deg, #F3ECE1, #E3D6BF); border-radius: var(--radius-xl);
-      padding: 26px; box-shadow: var(--shadow-md); border: 1px solid var(--border-soft); text-align: center;
+      background: linear-gradient(145deg, #F4ECE0, #E6D7BE);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+      text-align: center;
     }
-    .animal-switcher-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .animal-switcher-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
     .animal-tab {
-      background: rgba(255, 255, 255, 0.75); border: 1px solid var(--border-soft); color: var(--text-dark);
-      padding: 6px 13px; border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border-soft);
+      color: var(--text-dark);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
     }
-    .animal-tab.active, .animal-tab:hover { background: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
-    .mockup-card { background-color: var(--bg-white); border-radius: var(--radius-lg); padding: 26px 20px; box-shadow: var(--shadow-sm); }
-    .mockup-svg-wrap { animation: floatBob 4.2s ease-in-out infinite; }
-    .pulse-dot { animation: gripPulse 2s ease-in-out infinite; transform-origin: center; }
+    .animal-tab.active, .animal-tab:hover {
+      background: var(--primary-forest);
+      color: #FFFFFF;
+      border-color: var(--primary-forest);
+      transform: translateY(-1px);
+    }
+    .mockup-card {
+      background-color: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mockup-svg-wrap {
+      animation: floatBob 4s ease-in-out infinite;
+    }
+    .mockup-svg-wrap:hover {
+      animation: earWiggle 0.6s ease-in-out;
+    }
+    .pulse-dot {
+      animation: gripPulse 2s ease-in-out infinite;
+      transform-origin: center;
+    }
     .mockup-tag {
-      display: inline-block; background: var(--primary-forest-light); color: var(--primary-forest-dark);
-      font-size: 0.74rem; font-weight: 800; padding: 5px 12px; border-radius: var(--radius-pill); margin-bottom: 10px;
+      display: inline-block;
+      background: var(--primary-forest-light);
+      color: var(--primary-forest-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
     }
-    .callout-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+    .callout-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
     .callout-pill {
-      display: inline-flex; align-items: center; gap: 6px; background-color: var(--bg-cream);
-      border: 1px solid var(--border-soft); font-size: 0.77rem; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
     }
 
-    .trust-strip { background-color: var(--bg-white); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 34px 6%; }
-    .trust-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; text-align: center; }
-    .trust-icon { width: 46px; height: 46px; margin: 0 auto 12px; background-color: var(--primary-forest-light); color: var(--primary-forest); border-radius: 14px; display: grid; place-items: center; }
-    .trust-item h4 { font-size: 1.04rem; margin-bottom: 5px; }
-    .trust-item p { font-size: 0.86rem; color: var(--text-muted); }
+    .trust-strip {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 32px 6%;
+    }
+    .trust-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+    .trust-icon {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 10px;
+      background-color: var(--primary-forest-light);
+      color: var(--primary-forest);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s var(--ease);
+    }
+    .trust-item:hover .trust-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .trust-item h4 {
+      font-size: 1.03rem;
+      margin-bottom: 4px;
+    }
+    .trust-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
 
-    .section { max-width: 1220px; margin: 0 auto; padding: 78px 6%; }
-    .section-header { text-align: center; max-width: 710px; margin: 0 auto 44px; }
-    .section-header h2 { font-size: 2.3rem; margin-bottom: 12px; }
-    .section-header p { color: var(--text-muted); font-size: 1.05rem; }
+    .section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 72px 6%;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .section-header h2 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
 
     .bundle-builder {
       background: linear-gradient(135deg, var(--primary-forest-dark), var(--primary-forest));
-      color: #FFFFFF; border-radius: var(--radius-lg); padding: 32px; margin-bottom: 42px; box-shadow: var(--shadow-md);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-md);
     }
-    .bundle-top { margin-bottom: 20px; }
+    .bundle-top {
+      margin-bottom: 18px;
+    }
     .bundle-badge {
-      display: inline-block; background-color: var(--accent-honey); color: #1E2321;
-      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: var(--radius-pill); margin-bottom: 6px; text-transform: uppercase;
+      display: inline-block;
+      background-color: var(--accent-honey);
+      color: #1C221F;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+      text-transform: uppercase;
     }
-    .bundle-builder h3 { font-size: 1.45rem; margin-bottom: 4px; }
-    .bundle-builder p { font-size: 0.93rem; color: #E3EFE8; }
-    .bundle-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; }
-    .bundle-field label { display: block; font-size: 0.78rem; font-weight: 700; color: #D7E8DF; margin-bottom: 6px; }
-    .bundle-field select { width: 100%; padding: 12px 14px; border-radius: var(--radius-md); border: none; background-color: #FFFFFF; color: var(--text-dark); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
-    .bundle-btn { background-color: var(--accent-honey); color: #1E2321; border: none; padding: 13px 24px; border-radius: var(--radius-md); font-weight: 800; font-size: 0.94rem; cursor: pointer; white-space: nowrap; transition: transform 0.2s; }
-    .bundle-btn:hover { transform: translateY(-2px); }
+    .bundle-builder h3 {
+      font-size: 1.42rem;
+      margin-bottom: 4px;
+    }
+    .bundle-builder p {
+      font-size: 0.92rem;
+      color: #E3EFE8;
+    }
+    .bundle-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 14px;
+      align-items: end;
+    }
+    .bundle-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #D7E8DF;
+      margin-bottom: 6px;
+    }
+    .bundle-field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .bundle-btn {
+      background-color: var(--accent-honey);
+      color: #1C221F;
+      border: none;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease);
+    }
+    .bundle-btn:hover {
+      transform: translateY(-2px);
+    }
 
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 26px; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 26px;
+    }
     .product-card {
-      background-color: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm); transition: transform 0.25s;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
-    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-    .product-visual { height: 200px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; position: relative; cursor: pointer; }
-    .animal-tag { position: absolute; top: 12px; left: 12px; background-color: rgba(255, 255, 255, 0.95); font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: var(--radius-pill); }
-    .foot-tag { position: absolute; bottom: 10px; right: 10px; background-color: rgba(30, 35, 33, 0.82); color: #FFFFFF; font-size: 0.71rem; font-weight: 700; padding: 4px 9px; border-radius: var(--radius-pill); }
-    .quick-view-chip { position: absolute; bottom: 10px; left: 10px; background-color: rgba(255, 255, 255, 0.95); color: var(--text-dark); border: 1px solid var(--border-soft); font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: var(--radius-pill); cursor: pointer; }
-    .product-title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--primary-forest-dark); }
-    .product-desc { font-size: 0.89rem; color: var(--text-muted); margin-bottom: 12px; }
-    .feature-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .f-chip { background: var(--bg-cream); border: 1px solid var(--border-soft); font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-    .size-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .size-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
-    .size-guide-link { font-size: 0.78rem; font-weight: 700; color: var(--primary-forest); text-decoration: underline; }
-    .size-row { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-    .size-pill { border: 1px solid var(--border-soft); background-color: var(--bg-cream); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill); cursor: pointer; }
-    .size-pill.active { background-color: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
-    .add-btn { width: 100%; background-color: var(--text-dark); color: #FFFFFF; border: none; padding: 13px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: background 0.2s; }
-    .add-btn:hover { background-color: var(--primary-forest); }
-    .exchange-note { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-visual {
+      height: 195px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      position: relative;
+      cursor: pointer;
+    }
+    .product-visual svg {
+      transition: transform 0.3s var(--ease);
+    }
+    .product-card:hover .product-visual svg {
+      transform: scale(1.08) rotate(-3deg);
+    }
+    .animal-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(255, 255, 255, 0.95);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .foot-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background-color: rgba(28, 34, 31, 0.82);
+      color: #FFFFFF;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+    }
+    .quick-view-chip {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background-color: rgba(255, 255, 255, 0.95);
+      color: var(--text-dark);
+      border: 1px solid var(--border-soft);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+    .product-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-forest-dark);
+    }
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .f-chip {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .size-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .size-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .size-guide-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-forest);
+      text-decoration: underline;
+    }
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .size-pill {
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-cream);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+    .size-pill.active {
+      background-color: var(--primary-forest);
+      color: #FFFFFF;
+      border-color: var(--primary-forest);
+    }
+    .add-btn {
+      width: 100%;
+      background-color: var(--text-dark);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover {
+      background-color: var(--primary-forest);
+    }
+    .exchange-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
 
-    .fit-safety-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+    .fit-safety-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
     .info-panel {
-      background-color: var(--bg-white); border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
     }
-    .info-panel h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .info-panel h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
     .calc-box {
-      background: linear-gradient(145deg, var(--primary-forest-light), #F4FAF6);
-      border: 1.5px solid #B8D9C5; border-radius: var(--radius-lg); padding: 20px; margin: 14px 0 22px;
+      background: linear-gradient(145deg, var(--primary-forest-light), #F5FBF7);
+      border: 1.5px solid #B8D9C5;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 14px 0 22px;
     }
-    .calc-title { font-size: 0.92rem; font-weight: 800; color: var(--primary-forest-dark); margin-bottom: 12px; }
-    .calc-inputs { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
-    .calc-inputs label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .calc-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .calc-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-forest-dark);
+    }
+    .calc-mode-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #C8DFD1;
+    }
+    .calc-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .calc-mode-btn.active {
+      background: var(--primary-forest);
+      color: #FFFFFF;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .calc-inputs label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
     .calc-inputs input {
-      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border-soft);
-      background: #FFFFFF; font-size: 0.95rem; font-weight: 700;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
     .calc-btn {
-      background-color: var(--primary-forest); color: #FFFFFF; border: none; padding: 12px 20px;
-      border-radius: 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: transform 0.15s;
+      background-color: var(--primary-forest);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s;
     }
-    .calc-btn:hover { background-color: var(--primary-forest-dark); transform: translateY(-1px); }
+    .calc-btn:hover {
+      background-color: var(--primary-forest-dark);
+      transform: translateY(-1px);
+    }
+
+    .gift-stage-grid {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .gift-stage-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .gift-stage-btn:hover {
+      border-color: var(--primary-forest);
+      transform: translateY(-2px);
+    }
+    .gift-stage-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--primary-forest-dark);
+    }
+    .gift-stage-btn span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
 
     .calc-result-card {
-      display: none; margin-top: 16px; background: #FFFFFF; border: 1.5px solid var(--primary-forest);
-      border-radius: var(--radius-md); padding: 16px; animation: popIn 0.35s var(--ease);
+      display: none;
+      margin-top: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary-forest);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      animation: popIn 0.35s var(--ease);
     }
     .calc-result-badge {
-      display: inline-block; background: var(--accent-honey); color: #1E2321;
-      font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: var(--radius-pill); margin-bottom: 6px;
+      display: inline-block;
+      background: var(--accent-honey);
+      color: #1C221F;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
     }
-    .calc-result-card h4 { font-size: 1.15rem; color: var(--primary-forest-dark); margin-bottom: 4px; }
-    .calc-result-card p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px; }
-    .calc-quick-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .calc-result-card h4 {
+      font-size: 1.15rem;
+      color: var(--primary-forest-dark);
+      margin-bottom: 4px;
+    }
+    .calc-result-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .calc-quick-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .quick-pick-btn {
-      background: var(--bg-cream); border: 1px solid var(--border-soft); color: var(--text-dark);
-      font-size: 0.78rem; font-weight: 700; padding: 7px 12px; border-radius: var(--radius-pill);
-      cursor: pointer; transition: all 0.2s;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      color: var(--text-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    .quick-pick-btn:hover { background: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
+    .quick-pick-btn:hover {
+      background: var(--primary-forest);
+      color: #FFFFFF;
+      border-color: var(--primary-forest);
+    }
 
-    .size-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
-    .size-table th, .size-table td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--border-soft); }
-    .size-table th { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; }
-    .size-table tr.highlight-row { background-color: var(--accent-honey-light); font-weight: 700; }
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .size-table th, .size-table td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .size-table th {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .size-table tr.highlight-row {
+      background-color: var(--accent-honey-light);
+      font-weight: 700;
+    }
 
-    .spec-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .spec-list li { font-size: 0.91rem; color: var(--text-dark); padding-left: 22px; position: relative; }
-    .spec-list li::before { content: "✓"; position: absolute; left: 0; color: var(--primary-forest); font-weight: 800; }
-    .cert-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .spec-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .spec-list li {
+      font-size: 0.91rem;
+      color: var(--text-dark);
+      padding-left: 22px;
+      position: relative;
+    }
+    .spec-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary-forest);
+      font-weight: 800;
+    }
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
     .cert-badge {
-      background-color: var(--bg-sand); color: var(--text-dark); font-size: 0.77rem;
-      font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill);
+      background-color: var(--bg-sand);
+      color: var(--text-dark);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
     }
 
     .inspector-card {
-      background-color: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--radius-xl);
-      padding: 36px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px;
-      align-items: center; box-shadow: var(--shadow-md); margin-bottom: 48px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 48px;
     }
-    .layer-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .layer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
     .layer-tab {
-      background-color: var(--bg-cream); border: 1px solid var(--border-soft); color: var(--text-dark);
-      padding: 9px 15px; border-radius: var(--radius-pill); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      color: var(--text-dark);
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .layer-tab.active { background-color: var(--primary-forest); color: #FFFFFF; border-color: var(--primary-forest); }
+    .layer-tab.active {
+      background-color: var(--primary-forest);
+      color: #FFFFFF;
+      border-color: var(--primary-forest);
+    }
     .layer-detail-box {
-      background-color: var(--bg-cream); border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md); padding: 18px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
     }
-    .layer-detail-box h4 { font-size: 1.05rem; margin-bottom: 6px; color: var(--primary-forest-dark); }
-    .layer-detail-box p { font-size: 0.92rem; color: var(--text-muted); }
-
+    .layer-detail-box h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--primary-forest-dark);
+    }
+    .layer-detail-box p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
     .diagram-frame {
-      background: linear-gradient(145deg, #F3ECE1, #E6DBC8); border-radius: var(--radius-lg);
-      padding: 24px; text-align: center; border: 1px solid var(--border-soft);
+      background: linear-gradient(145deg, #F4ECE0, #E6DBC8);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      border: 1px solid var(--border-soft);
     }
-    .layer-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
     .layer-pill {
-      background-color: var(--bg-white); border: 2px solid transparent; border-radius: var(--radius-md);
-      padding: 11px 14px; font-size: 0.85rem; font-weight: 700; display: flex;
-      justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s;
+      background-color: var(--bg-white);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    .layer-pill.active-layer { border-color: var(--primary-forest); background-color: var(--primary-forest-light); }
-    .layer-pill span { color: var(--primary-forest); font-size: 0.76rem; }
-
-    .compare-box { background-color: var(--bg-sand); border-radius: var(--radius-xl); padding: 48px 5%; }
+    .layer-pill.active-layer {
+      border-color: var(--primary-forest);
+      background-color: var(--primary-forest-light);
+    }
+    .layer-pill span {
+      color: var(--primary-forest);
+      font-size: 0.76rem;
+    }
+    .compare-box {
+      background-color: var(--bg-sand);
+      border-radius: var(--radius-xl);
+      padding: 44px 5%;
+    }
     .compare-table {
-      width: 100%; border-collapse: collapse; background-color: var(--bg-white);
-      border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
-    .compare-table th, .compare-table td { padding: 16px 18px; text-align: center; border-bottom: 1px solid var(--border-soft); font-size: 0.92rem; }
-    .compare-table th:first-child, .compare-table td:first-child { text-align: left; font-weight: 700; }
-    .compare-table th { background-color: var(--primary-forest); color: #FFFFFF; font-size: 0.95rem; }
+    .compare-table th, .compare-table td {
+      padding: 15px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.91rem;
+    }
+    .compare-table th:first-child, .compare-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+    }
+    .compare-table th {
+      background-color: var(--primary-forest);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+    }
 
-    .founder-box {
-      background-color: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--radius-xl);
-      padding: 36px; margin-bottom: 36px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 24px; box-shadow: var(--shadow-sm);
+    .gift-banner {
+      background: linear-gradient(135deg, #FFF4E2, #F9E6C8);
+      border: 1.5px solid #EBD1A7;
+      border-radius: var(--radius-xl);
+      padding: 34px 36px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      box-shadow: var(--shadow-sm);
     }
-    .founder-box p { max-width: 680px; color: var(--text-muted); font-size: 0.98rem; margin-top: 8px; }
-    .testing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-bottom: 40px; }
-    .testing-card { background-color: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
-    .testing-card h4 { font-size: 1.05rem; margin-bottom: 8px; color: var(--primary-forest-dark); }
-    .testing-card p { font-size: 0.92rem; color: var(--text-muted); }
+    .gift-banner p {
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 6px;
+    }
 
     .vip-box {
-      background: linear-gradient(135deg, var(--primary-forest-dark), var(--primary-forest)); color: #FFFFFF;
-      border-radius: var(--radius-lg); padding: 32px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 20px; box-shadow: var(--shadow-md);
+      background: linear-gradient(135deg, var(--primary-forest-dark), var(--primary-forest));
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
     }
-    .vip-form { display: flex; gap: 10px; flex-wrap: wrap; }
-    .vip-form input { padding: 12px 16px; border-radius: var(--radius-pill); border: none; min-width: 240px; font-size: 0.94rem; }
+    .vip-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .vip-form input {
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      min-width: 240px;
+      font-size: 0.94rem;
+    }
 
-    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .faq-item { background-color: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--radius-md); overflow: hidden; }
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
     .faq-question {
-      width: 100%; background: none; border: none; padding: 18px 22px; text-align: left;
-      font-size: 1rem; font-weight: 700; color: var(--text-dark); display: flex;
-      justify-content: space-between; align-items: center; cursor: pointer;
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
     }
-    .faq-answer { display: none; padding: 0 22px 18px; color: var(--text-muted); font-size: 0.94rem; }
-    .faq-item.open .faq-answer { display: block; }
+    .faq-answer {
+      display: none;
+      padding: 0 22px 18px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+    .faq-item.open .faq-answer {
+      display: block;
+    }
 
-    .contact-wrapper { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; }
+    .contact-wrapper {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+    }
     .contact-details-card, .contact-box {
-      background-color: var(--bg-white); border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
     }
-    .detail-block { margin-bottom: 18px; }
-    .detail-block h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); margin-bottom: 4px; }
-    .detail-block p, .detail-block a { font-size: 0.95rem; font-weight: 700; color: var(--text-dark); text-decoration: none; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-    .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-dark); }
+    .detail-block {
+      margin-bottom: 18px;
+    }
+    .detail-block h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .detail-block p, .detail-block a {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
     .form-group input, .form-group select, .form-group textarea {
-      padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: var(--radius-md);
-      font-size: 0.95rem; background-color: var(--bg-cream); color: var(--text-dark);
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
     }
-    .form-status { margin-top: 14px; font-size: 0.92rem; font-weight: 700; color: var(--primary-forest-dark); display: none; }
-
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-forest-dark);
+      display: none;
+    }
     .cart-overlay, .modal-overlay, .mobile-nav-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(30, 35, 33, 0.54); z-index: 220;
+      display: none; position: fixed; inset: 0; background: rgba(28, 34, 31, 0.54); z-index: 220;
     }
     .cart-overlay.open, .mobile-nav-overlay.open { display: flex; justify-content: flex-end; }
     .modal-overlay.open { display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -360,7 +1161,10 @@
       padding: 24px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
     }
     .mobile-nav-drawer { max-width: 300px; justify-content: flex-start; gap: 18px; }
-    .mobile-nav-drawer a { font-size: 1.08rem; font-weight: 700; color: var(--text-dark); text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+    .mobile-nav-drawer a {
+      font-size: 1.08rem; font-weight: 700; color: var(--text-dark);
+      text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--border-soft);
+    }
 
     .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
     .close-cart { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text-muted); }
@@ -371,6 +1175,9 @@
 
     .cart-items { flex: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 12px; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
+    .gift-note-box { background: var(--accent-honey-light); border: 1px solid #EBD1A7; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+    .gift-note-box label { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 700; color: var(--text-dark); cursor: pointer; }
+    .gift-note-box input[type="text"] { display: none; width: 100%; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 8px; font-size: 0.84rem; background: #FFFFFF; }
     .promo-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .promo-row input { flex: 1; padding: 9px 12px; border: 1px solid var(--border-soft); border-radius: 10px; font-size: 0.86rem; background: var(--bg-cream); }
     .promo-row button { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--primary-forest); background: var(--primary-forest-light); color: var(--primary-forest-dark); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
@@ -382,7 +1189,7 @@
     .payment-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .pay-pill { border: 1px solid var(--border-soft); background-color: var(--bg-cream); color: var(--text-dark); font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 6px; }
 
-    footer { background-color: #1E2321; color: #E6DEC8; padding: 56px 6% 32px; margin-top: 40px; }
+    footer { background-color: #1C221F; color: #E6DEC8; padding: 56px 6% 32px; margin-top: 40px; }
     .footer-grid { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px; margin-bottom: 36px; }
     footer h4 { color: #FFFFFF; margin-bottom: 12px; }
     footer p, footer a { color: #B8B2A6; font-size: 0.9rem; text-decoration: none; display: block; margin-bottom: 8px; }
@@ -390,7 +1197,7 @@
     .footer-bottom { text-align: center; border-top: 1px solid #353B39; padding-top: 22px; font-size: 0.85rem; color: #8E8980; }
 
     @media (max-width: 880px) {
-      .hero, .fit-safety-grid, .inspector-card, .contact-wrapper, .form-grid, .bundle-controls, .calc-inputs { grid-template-columns: 1fr; }
+      .hero, .fit-safety-grid, .inspector-card, .contact-wrapper, .form-grid, .bundle-controls, .calc-inputs, .gift-stage-grid { grid-template-columns: 1fr; }
       .hero { text-align: center; padding-top: 36px; }
       .hero p { margin: 0 auto 26px; }
       .hero-actions, .hero-proof { justify-content: center; }
@@ -404,21 +1211,21 @@
 
   <div class="announcement-bar">
     <div class="marquee-track">
-      <span>PROTECTING DEVELOPING KNEES ON HARDWOOD &amp; TILE FROM DAY ONE</span>
+      <span>FREE U.S. SHIPPING ON ORDERS $45+ ($4.95 FLAT RATE BELOW $45)</span>
       <span>•</span>
-      <span>MIX &amp; MATCH ANY 2 CRAWLING ONESIES FOR $62 + FREE U.S. SHIPPING</span>
+      <span>MIX &amp; MATCH ANY 2 ONESIES FOR $62 (SAVE UP TO $10)</span>
       <span>•</span>
-      <span>100% HOODLESS &amp; FLAT-BACK DESIGN FOR SAFE FLOOR PLAY</span>
+      <span>100% HOODLESS &amp; FLAT-BACK FOR SAFE NAPS</span>
       <span>•</span>
-      <span>FREE 30-DAY SIZE EXCHANGES</span>
+      <span>FREE 30-DAY SIZE EXCHANGES (EVEN ON GIFTS)</span>
       <span>•</span>
-      <span>PROTECTING DEVELOPING KNEES ON HARDWOOD &amp; TILE FROM DAY ONE</span>
+      <span>FREE U.S. SHIPPING ON ORDERS $45+ ($4.95 FLAT RATE BELOW $45)</span>
       <span>•</span>
-      <span>MIX &amp; MATCH ANY 2 CRAWLING ONESIES FOR $62 + FREE U.S. SHIPPING</span>
+      <span>MIX &amp; MATCH ANY 2 ONESIES FOR $62 (SAVE UP TO $10)</span>
       <span>•</span>
-      <span>100% HOODLESS &amp; FLAT-BACK DESIGN FOR SAFE FLOOR PLAY</span>
+      <span>100% HOODLESS &amp; FLAT-BACK FOR SAFE NAPS</span>
       <span>•</span>
-      <span>FREE 30-DAY SIZE EXCHANGES</span>
+      <span>FREE 30-DAY SIZE EXCHANGES (EVEN ON GIFTS)</span>
     </div>
   </div>
 
@@ -431,16 +1238,16 @@
       </div>
       <div>
         <span class="brand-name">Paddy Grips</span>
-        <span class="brand-sub">Crawling Mobility Apparel</span>
+        <span class="brand-sub">Baby Crawling Onesies</span>
       </div>
     </a>
 
     <nav>
-      <a href="#shop">Shop Onesies</a>
-      <a href="#fit-safety">Size Calculator</a>
-      <a href="#inspector">Knee-Pad Tech</a>
+      <a href="#shop">Shop</a>
+      <a href="#fit-safety">Size &amp; Gift Finder</a>
+      <a href="#inspector">How It Works</a>
       <a href="#compare">Compare</a>
-      <a href="#story">Knee-Health Mission</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -463,12 +1270,11 @@
         <button type="button" class="close-cart" onclick="toggleMobileNav()">×</button>
       </div>
       <a href="#shop" onclick="toggleMobileNav()">Shop Animal Onesies</a>
-      <a href="#fit-safety" onclick="toggleMobileNav()">Fun Size Calculator</a>
-      <a href="#inspector" onclick="toggleMobileNav()">3-Layer Knee-Pad Tech</a>
+      <a href="#fit-safety" onclick="toggleMobileNav()">Size &amp; Gift Finder</a>
+      <a href="#inspector" onclick="toggleMobileNav()">Inside the Knee Pad</a>
       <a href="#compare" onclick="toggleMobileNav()">Compare vs. Knee Pads</a>
-      <a href="#story" onclick="toggleMobileNav()">Our Knee-Health Mission</a>
-      <a href="#faq" onclick="toggleMobileNav()">Laundry &amp; Safety FAQ</a>
-      <a href="#contact" onclick="toggleMobileNav()">Contact Support</a>
+      <a href="#faq" onclick="toggleMobileNav()">Care &amp; Safety FAQ</a>
+      <a href="#contact" onclick="toggleMobileNav()">Contact Us</a>
     </div>
   </div>
 
@@ -478,23 +1284,23 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         </svg>
-        <span>Built to Protect Growing Knees • Ages 6–18 Months</span>
+        <span>For Crawlers Ages 6–18 Months</span>
       </div>
-      <h1>Adorable Animal Onesies Built to <span>Protect Growing Knees.</span></h1>
+      <h1>Better Grip on Slick Floors. <span>Comfier Knees.</span></h1>
       <p>
-        Hardwood, tile, and laminate floors punish delicate infant joints during thousands of daily crawls. Paddy Grips cushions developing knees today to help prevent joint strain and bad knees as kids grow up—all inside a breathable, hoodless animal onesie.
+        Regular cotton pants slide like sleds on wood and tile, and strap-on knee pads always twist down to the ankles. Paddy Grips sews soft knee padding and silicone grip dots right into an adorable, hoodless animal onesie.
       </p>
       <div class="hero-actions">
         <a href="#shop" class="btn-primary">Shop Animal Onesies</a>
-        <a href="#fit-safety" class="btn-secondary">Find Your Baby's Exact Size</a>
+        <a href="#fit-safety" class="btn-secondary">Size &amp; Gift Finder</a>
       </div>
       <div class="hero-proof">
         <div class="proof-item">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3E6B52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>2-Way Zipper for 2:00 AM Diaper Changes</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#35684E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>2-Way Zipper for Night Changes</span>
         </div>
         <div class="proof-item">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3E6B52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#35684E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           <span>Free 30-Day Size Exchanges</span>
         </div>
       </div>
@@ -508,15 +1314,15 @@
         <button type="button" class="animal-tab" onclick="switchHeroAnimal('dino', this)">Dino Explorer</button>
       </div>
       <div class="mockup-card">
-        <span class="mockup-tag" id="heroAnimalTag">HOODLESS • FLAT-BACK COMFORT</span>
+        <span class="mockup-tag" id="heroAnimalTag">HOODLESS • CAR-SEAT FRIENDLY</span>
         <div class="mockup-svg-wrap" id="heroSvgContainer">
           <svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block; margin: 6px auto 12px;">
             <rect x="46" y="22" width="68" height="94" rx="28" fill="#8C5E3C"/>
             <circle cx="52" cy="24" r="14" fill="#8C5E3C"/>
             <circle cx="108" cy="24" r="14" fill="#8C5E3C"/>
-            <line x1="80" y1="36" x2="80" y2="108" stroke="#FBF8F3" stroke-width="3" stroke-dasharray="4 4"/>
-            <rect x="52" y="74" width="22" height="26" rx="8" fill="#E09132"/>
-            <rect x="86" y="74" width="22" height="26" rx="8" fill="#E09132"/>
+            <line x1="80" y1="36" x2="80" y2="108" stroke="#FCF8F2" stroke-width="3" stroke-dasharray="4 4"/>
+            <rect x="52" y="74" width="22" height="26" rx="8" fill="#F2A33C"/>
+            <rect x="86" y="74" width="22" height="26" rx="8" fill="#F2A33C"/>
             <circle class="pulse-dot" cx="63" cy="83" r="2.8" fill="#FFFFFF"/>
             <circle class="pulse-dot" cx="63" cy="91" r="2.8" fill="#FFFFFF"/>
             <circle class="pulse-dot" cx="97" cy="83" r="2.8" fill="#FFFFFF"/>
@@ -525,12 +1331,12 @@
         </div>
         <h3 id="heroAnimalTitle" style="font-size: 1.24rem; margin-bottom: 6px;">Cozy Bear Crawling Onesie</h3>
         <p id="heroAnimalDesc" style="font-size: 0.9rem; color: var(--text-muted);">
-          Double-stitched pull-tested bear ears on a safe crew neckline + footless toe-grip cuffs.
+          Soft cocoa cotton with double-stitched bear ears and bare-toe ankle cuffs.
         </p>
         <div class="callout-pills">
-          <span class="callout-pill">100% Hoodless</span>
-          <span class="callout-pill">6mm Knee Cushion</span>
-          <span class="callout-pill">2-Way Easy Zip</span>
+          <span class="callout-pill">No Hood</span>
+          <span class="callout-pill">6mm Knee Pad</span>
+          <span class="callout-pill">2-Way Zip</span>
         </div>
       </div>
     </div>
@@ -542,80 +1348,54 @@
         <div class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <h4>Protects Growing Joints</h4>
-        <p>6mm quilted foam cushions every impact on hard floors to support healthy knees as kids grow.</p>
+        <h4>No More Knee Redness</h4>
+        <p>6mm quilted padding softens hard floors without tight elastic bands.</p>
       </div>
       <div class="trust-item">
         <div class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
-        <h4>100% Hoodless &amp; Flat-Back</h4>
-        <p>Safe for supervised floor naps, high chairs, and car seats with zero bulk along the spine.</p>
+        <h4>Stops Backward Slips</h4>
+        <p>Silicone dots give babies real traction to push forward on wood and tile.</p>
       </div>
       <div class="trust-item">
         <div class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
         </div>
-        <h4>Pull-Tested Animal Details</h4>
-        <p>Double-stitched ears and flat-printed trims tested to withstand teething tugs.</p>
+        <h4>Safe for Naps &amp; Car Seats</h4>
+        <p>Completely hoodless with a flat back—nothing bulky behind baby's spine.</p>
       </div>
       <div class="trust-item">
         <div class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         </div>
-        <h4>2-Way Bottom-Up Zipper</h4>
-        <p>Unzips from the ankle up so baby's chest stays warm during 2:00 AM diaper changes.</p>
+        <h4>Easy 2:00 AM Changes</h4>
+        <p>Unzips from the bottom up so baby's chest stays warm during diaper changes.</p>
       </div>
     </div>
   </div>
   <section id="shop" class="section reveal">
     <div class="section-header">
-      <h2>Choose Your Little Explorer's Animal</h2>
-      <p>Every onesie is hoodless, flat-backed for car-seat comfort, and footless at the ankle so bare toes grip the floor alongside the padded knees.</p>
+      <h2>Pick Your Little Explorer's Animal</h2>
+      <p>Every onesie is hoodless, flat-backed for car seats, and footless so bare toes grip the floor.</p>
     </div>
 
     <div class="bundle-builder">
       <div class="bundle-top">
         <div>
           <span class="bundle-badge">Best Value Bundle</span>
-          <h3>Custom Crawling 2-Pack: Any 2 Onesies for $62 + Free U.S. Shipping</h3>
-          <p>Mix and match any two animals and sizes below—or try a single onesie with transparent $4.95 flat-rate U.S. shipping.</p>
+          <h3>Mix &amp; Match Any 2 Onesies for $62 (Save up to $10 + Unlocks Free U.S. Shipping)</h3>
+          <p>Choose any two animals and sizes—or grab a single onesie with $4.95 flat-rate U.S. shipping.</p>
         </div>
       </div>
       <div class="bundle-controls">
         <div class="bundle-field">
           <label for="bundlePick1">First Onesie &amp; Size</label>
-          <select id="bundlePick1">
-            <option value="1|Cozy Bear Onesie|34|6-9M">Cozy Bear (6–9M)</option>
-            <option value="1|Cozy Bear Onesie|34|9-12M">Cozy Bear (9–12M)</option>
-            <option value="1|Cozy Bear Onesie|34|12-18M">Cozy Bear (12–18M)</option>
-            <option value="2|Leapfrog Onesie|34|6-9M">Leapfrog (6–9M)</option>
-            <option value="2|Leapfrog Onesie|34|9-12M">Leapfrog (9–12M)</option>
-            <option value="2|Leapfrog Onesie|34|12-18M">Leapfrog (12–18M)</option>
-            <option value="3|Little Lion Onesie|34|6-9M">Little Lion (6–9M)</option>
-            <option value="3|Little Lion Onesie|34|9-12M">Little Lion (9–12M)</option>
-            <option value="3|Little Lion Onesie|34|12-18M">Little Lion (12–18M)</option>
-            <option value="4|Dino Explorer Onesie|36|6-9M">Dino Explorer (6–9M)</option>
-            <option value="4|Dino Explorer Onesie|36|9-12M">Dino Explorer (9–12M)</option>
-            <option value="4|Dino Explorer Onesie|36|12-18M">Dino Explorer (12–18M)</option>
-          </select>
+          <select id="bundlePick1"></select>
         </div>
         <div class="bundle-field">
           <label for="bundlePick2">Second Onesie &amp; Size</label>
-          <select id="bundlePick2">
-            <option value="4|Dino Explorer Onesie|36|6-9M">Dino Explorer (6–9M)</option>
-            <option value="4|Dino Explorer Onesie|36|9-12M">Dino Explorer (9–12M)</option>
-            <option value="4|Dino Explorer Onesie|36|12-18M">Dino Explorer (12–18M)</option>
-            <option value="1|Cozy Bear Onesie|34|6-9M">Cozy Bear (6–9M)</option>
-            <option value="1|Cozy Bear Onesie|34|9-12M">Cozy Bear (9–12M)</option>
-            <option value="1|Cozy Bear Onesie|34|12-18M">Cozy Bear (12–18M)</option>
-            <option value="2|Leapfrog Onesie|34|6-9M">Leapfrog (6–9M)</option>
-            <option value="2|Leapfrog Onesie|34|9-12M">Leapfrog (9–12M)</option>
-            <option value="2|Leapfrog Onesie|34|12-18M">Leapfrog (12–18M)</option>
-            <option value="3|Little Lion Onesie|34|6-9M">Little Lion (6–9M)</option>
-            <option value="3|Little Lion Onesie|34|9-12M">Little Lion (9–12M)</option>
-            <option value="3|Little Lion Onesie|34|12-18M">Little Lion (12–18M)</option>
-          </select>
+          <select id="bundlePick2"></select>
         </div>
         <button type="button" class="bundle-btn" onclick="addCustomBundle()">Add 2-Pack — $62</button>
       </div>
@@ -627,27 +1407,27 @@
           <div class="product-visual" style="background-color: #F4EAE0;" onclick="openQuickView(1)">
             <span class="animal-tag">Cozy Bear</span>
             <button type="button" class="quick-view-chip" onclick="event.stopPropagation(); openQuickView(1)">Quick Specs</button>
-            <span class="foot-tag">Footless Cuff</span>
+            <span class="foot-tag">Bare-Toe Cuff</span>
             <svg width="105" height="105" viewBox="0 0 120 120" fill="none">
               <circle cx="38" cy="36" r="14" fill="#8C5E3C"/><circle cx="82" cy="36" r="14" fill="#8C5E3C"/>
               <circle cx="60" cy="64" r="32" fill="#8C5E3C"/><circle cx="60" cy="70" r="12" fill="#E6CCB2"/>
-              <circle cx="50" cy="58" r="3.5" fill="#1E2321"/><circle cx="70" cy="58" r="3.5" fill="#1E2321"/>
-              <circle cx="60" cy="66" r="4" fill="#1E2321"/>
+              <circle cx="50" cy="58" r="3.5" fill="#1C221F"/><circle cx="70" cy="58" r="3.5" fill="#1C221F"/>
+              <circle cx="60" cy="66" r="4" fill="#1C221F"/>
             </svg>
           </div>
           <div class="product-title-row">
             <h3>Cozy Bear Onesie</h3>
             <span class="price">$34.00</span>
           </div>
-          <p class="product-desc">Warm cocoa-brown crawler with double-stitched shoulder bear ears, flat-back comfort, and honey-gold knee grips.</p>
+          <p class="product-desc">Soft cocoa cotton with double-stitched bear ears and honey-gold knee grips.</p>
           <div class="feature-chips">
-            <span class="f-chip">Hoodless Neckline</span>
-            <span class="f-chip">Pull-Tested Ears</span>
+            <span class="f-chip">No Hood</span>
             <span class="f-chip">Flat Back</span>
+            <span class="f-chip">6mm Knee Pad</span>
           </div>
           <div class="size-header">
-            <span class="size-label">Select Size:</span>
-            <a href="#fit-safety" class="size-guide-link">Size Calculator</a>
+            <span class="size-label">Size:</span>
+            <a href="#fit-safety" class="size-guide-link">Size &amp; Gift Guide</a>
           </div>
           <div class="size-row">
             <button type="button" class="size-pill active" onclick="selectSize(1, '6-9M', this)">6–9M</button>
@@ -657,7 +1437,7 @@
         </div>
         <div>
           <button type="button" class="add-btn" onclick="addToCart('Cozy Bear Onesie', 34, 1)">Add Cozy Bear — $34</button>
-          <div class="exchange-note">$4.95 flat U.S. shipping • Free 30-day size exchanges</div>
+          <div class="exchange-note">Free 30-day size exchanges (even on gifts)</div>
         </div>
       </div>
 
@@ -666,27 +1446,27 @@
           <div class="product-visual" style="background-color: #E7F2E8;" onclick="openQuickView(2)">
             <span class="animal-tag">Leapfrog</span>
             <button type="button" class="quick-view-chip" onclick="event.stopPropagation(); openQuickView(2)">Quick Specs</button>
-            <span class="foot-tag">Footless Cuff</span>
+            <span class="foot-tag">Bare-Toe Cuff</span>
             <svg width="105" height="105" viewBox="0 0 120 120" fill="none">
               <circle cx="44" cy="38" r="12" fill="#5B9A68"/><circle cx="76" cy="38" r="12" fill="#5B9A68"/>
               <circle cx="44" cy="38" r="5" fill="#FFFFFF"/><circle cx="76" cy="38" r="5" fill="#FFFFFF"/>
               <ellipse cx="60" cy="66" rx="34" ry="26" fill="#5B9A68"/>
-              <path d="M48 70Q60 80 72 70" stroke="#1E2321" stroke-width="3" stroke-linecap="round"/>
+              <path d="M48 70Q60 80 72 70" stroke="#1C221F" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="product-title-row">
             <h3>Leapfrog Onesie</h3>
             <span class="price">$34.00</span>
           </div>
-          <p class="product-desc">Meadow-green crawler with embroidered frog chest motif, hoodless crew neck, and lily-pad knee traction.</p>
+          <p class="product-desc">Breathable meadow-green crawler with an embroidered frog crest and lily-pad grips.</p>
           <div class="feature-chips">
-            <span class="f-chip">100% Hoodless</span>
-            <span class="f-chip">Embroidered Art</span>
-            <span class="f-chip">180 GSM Breathable</span>
+            <span class="f-chip">No Hood</span>
+            <span class="f-chip">180 GSM Cotton</span>
+            <span class="f-chip">2-Way Zip</span>
           </div>
           <div class="size-header">
-            <span class="size-label">Select Size:</span>
-            <a href="#fit-safety" class="size-guide-link">Size Calculator</a>
+            <span class="size-label">Size:</span>
+            <a href="#fit-safety" class="size-guide-link">Size &amp; Gift Guide</a>
           </div>
           <div class="size-row">
             <button type="button" class="size-pill active" onclick="selectSize(2, '6-9M', this)">6–9M</button>
@@ -696,7 +1476,7 @@
         </div>
         <div>
           <button type="button" class="add-btn" onclick="addToCart('Leapfrog Onesie', 34, 2)">Add Leapfrog — $34</button>
-          <div class="exchange-note">$4.95 flat U.S. shipping • Free 30-day size exchanges</div>
+          <div class="exchange-note">Free 30-day size exchanges (even on gifts)</div>
         </div>
       </div>
 
@@ -705,26 +1485,26 @@
           <div class="product-visual" style="background-color: #FDF2E2;" onclick="openQuickView(3)">
             <span class="animal-tag">Little Lion</span>
             <button type="button" class="quick-view-chip" onclick="event.stopPropagation(); openQuickView(3)">Quick Specs</button>
-            <span class="foot-tag">Footless Cuff</span>
+            <span class="foot-tag">Bare-Toe Cuff</span>
             <svg width="105" height="105" viewBox="0 0 120 120" fill="none">
-              <circle cx="60" cy="62" r="36" fill="#D46A4E"/><circle cx="60" cy="62" r="25" fill="#E8A848"/>
-              <circle cx="51" cy="58" r="3.5" fill="#1E2321"/><circle cx="69" cy="58" r="3.5" fill="#1E2321"/>
-              <polygon points="56,66 64,66 60,71" fill="#1E2321"/>
+              <circle cx="60" cy="62" r="36" fill="#E06B50"/><circle cx="60" cy="62" r="25" fill="#E8A848"/>
+              <circle cx="51" cy="58" r="3.5" fill="#1C221F"/><circle cx="69" cy="58" r="3.5" fill="#1C221F"/>
+              <polygon points="56,66 64,66 60,71" fill="#1C221F"/>
             </svg>
           </div>
           <div class="product-title-row">
             <h3>Little Lion Onesie</h3>
             <span class="price">$34.00</span>
           </div>
-          <p class="product-desc">Golden-amber suit with soft double-stitched collar mane fringe, flat-printed back tail, and paw-print knee pads.</p>
+          <p class="product-desc">Golden-amber suit with soft collar mane trim, flat back, and paw-print knee grips.</p>
           <div class="feature-chips">
-            <span class="f-chip">Car-Seat Friendly</span>
-            <span class="f-chip">Pull-Tested Trim</span>
-            <span class="f-chip">2-Way Zipper</span>
+            <span class="f-chip">Car-Seat Safe</span>
+            <span class="f-chip">Flat Back</span>
+            <span class="f-chip">2-Way Zip</span>
           </div>
           <div class="size-header">
-            <span class="size-label">Select Size:</span>
-            <a href="#fit-safety" class="size-guide-link">Size Calculator</a>
+            <span class="size-label">Size:</span>
+            <a href="#fit-safety" class="size-guide-link">Size &amp; Gift Guide</a>
           </div>
           <div class="size-row">
             <button type="button" class="size-pill active" onclick="selectSize(3, '6-9M', this)">6–9M</button>
@@ -734,7 +1514,7 @@
         </div>
         <div>
           <button type="button" class="add-btn" onclick="addToCart('Little Lion Onesie', 34, 3)">Add Little Lion — $34</button>
-          <div class="exchange-note">$4.95 flat U.S. shipping • Free 30-day size exchanges</div>
+          <div class="exchange-note">Free 30-day size exchanges (even on gifts)</div>
         </div>
       </div>
 
@@ -743,27 +1523,27 @@
           <div class="product-visual" style="background-color: #E6F0F4;" onclick="openQuickView(4)">
             <span class="animal-tag">Dino Explorer</span>
             <button type="button" class="quick-view-chip" onclick="event.stopPropagation(); openQuickView(4)">Quick Specs</button>
-            <span class="foot-tag">Footless Cuff</span>
+            <span class="foot-tag">Bare-Toe Cuff</span>
             <svg width="105" height="105" viewBox="0 0 120 120" fill="none">
-              <polygon points="60,22 52,36 68,36" fill="#E09132"/>
-              <polygon points="40,34 30,46 46,48" fill="#E09132"/><polygon points="80,34 90,46 74,48" fill="#E09132"/>
+              <polygon points="60,22 52,36 68,36" fill="#F2A33C"/>
+              <polygon points="40,34 30,46 46,48" fill="#F2A33C"/><polygon points="80,34 90,46 74,48" fill="#F2A33C"/>
               <circle cx="60" cy="66" r="30" fill="#4B7F8C"/>
-              <circle cx="50" cy="60" r="3.5" fill="#1E2321"/><circle cx="70" cy="60" r="3.5" fill="#1E2321"/>
+              <circle cx="50" cy="60" r="3.5" fill="#1C221F"/><circle cx="70" cy="60" r="3.5" fill="#1C221F"/>
             </svg>
           </div>
           <div class="product-title-row">
             <h3>Dino Explorer Onesie</h3>
             <span class="price">$36.00</span>
           </div>
-          <p class="product-desc">Slate-teal dino suit with soft flat-lying side-seam spikes (zero spine pressure) and reinforced 6mm knee grips.</p>
+          <p class="product-desc">Slate-teal dino crawler with soft side-seam spikes (zero spine pressure) and 6mm knee pads.</p>
           <div class="feature-chips">
             <span class="f-chip">Side-Seam Spikes</span>
-            <span class="f-chip">Zero Spine Bulk</span>
-            <span class="f-chip">6mm Cushion</span>
+            <span class="f-chip">No Spine Bulk</span>
+            <span class="f-chip">6mm Knee Pad</span>
           </div>
           <div class="size-header">
-            <span class="size-label">Select Size:</span>
-            <a href="#fit-safety" class="size-guide-link">Size Calculator</a>
+            <span class="size-label">Size:</span>
+            <a href="#fit-safety" class="size-guide-link">Size &amp; Gift Guide</a>
           </div>
           <div class="size-row">
             <button type="button" class="size-pill active" onclick="selectSize(4, '6-9M', this)">6–9M</button>
@@ -773,39 +1553,60 @@
         </div>
         <div>
           <button type="button" class="add-btn" onclick="addToCart('Dino Explorer Onesie', 36, 4)">Add Dino Explorer — $36</button>
-          <div class="exchange-note">$4.95 flat U.S. shipping • Free 30-day size exchanges</div>
+          <div class="exchange-note">Free 30-day size exchanges (even on gifts)</div>
         </div>
       </div>
     </div>
   </section>
-
   <section id="fit-safety" class="section reveal" style="padding-top: 10px;">
     <div class="section-header">
-      <h2>Quick Baby Size Finder &amp; Parent Specs</h2>
-      <p>Pop in your baby's height or weight below—we will instantly match their exact knee-pad fit and show you the animals ready in that size.</p>
+      <h2>Find the Right Fit</h2>
+      <p>Enter your baby's height or weight—or switch to Gift Mode if you're shopping for a baby shower or niece/nephew.</p>
     </div>
 
     <div class="fit-safety-grid">
       <div class="info-panel">
-        <h3>Fun Baby Size Finder</h3>
+        <h3>Size &amp; Gift Finder</h3>
         <div class="calc-box">
-          <div class="calc-title">Type your baby's numbers to see their exact size pop up:</div>
-          <div class="calc-inputs">
+          <div class="calc-header-row">
+            <span class="calc-title" id="calcPromptTitle">Type height or weight:</span>
+            <div class="calc-mode-tabs">
+              <button type="button" class="calc-mode-btn active" id="modeParentBtn" onclick="setCalcMode('parent')">Parent Mode</button>
+              <button type="button" class="calc-mode-btn" id="modeGiftBtn" onclick="setCalcMode('gift')">Buying as a Gift?</button>
+            </div>
+          </div>
+
+          <div class="calc-inputs" id="parentCalcInputs">
             <div>
-              <label for="babyHeight">Height / Length (in)</label>
+              <label for="babyHeight">Height (in)</label>
               <input type="number" id="babyHeight" step="0.5" min="22" max="36" placeholder="e.g. 29" />
             </div>
             <div>
               <label for="babyWeight">Weight (lbs)</label>
               <input type="number" id="babyWeight" step="0.5" min="12" max="32" placeholder="e.g. 21" />
             </div>
-            <button type="button" class="calc-btn" onclick="calculateBabySize()">Find My Fit!</button>
+            <button type="button" class="calc-btn" onclick="calculateBabySize()">Find Fit!</button>
+          </div>
+
+          <div class="gift-stage-grid" id="giftStageGrid">
+            <button type="button" class="gift-stage-btn" onclick="pickGiftSize('6-9M', '6–9 Months')">
+              <strong>6–9 Months</strong>
+              <span>Just starting to army-crawl</span>
+            </button>
+            <button type="button" class="gift-stage-btn" onclick="pickGiftSize('9-12M', '9–12 Months')">
+              <strong>9–12 Months</strong>
+              <span>Most popular shower gift</span>
+            </button>
+            <button type="button" class="gift-stage-btn" onclick="pickGiftSize('12-18M', '12–18 Months')">
+              <strong>12–18 Months</strong>
+              <span>Fast crawler &amp; cruiser</span>
+            </button>
           </div>
 
           <div class="calc-result-card" id="calcResultCard">
             <span class="calc-result-badge" id="calcBadge">EXACT FIT MATCH</span>
             <h4 id="calcHeading">Oh! You need size 9–12 Months!</h4>
-            <p id="calcSubtext">Choose from any of these options below to add your favorite animal in that exact fit:</p>
+            <p id="calcSubtext">Pick an animal below to add it in this exact size:</p>
             <div class="calc-quick-picks" id="calcQuickPicks"></div>
           </div>
         </div>
@@ -814,9 +1615,9 @@
           <thead>
             <tr>
               <th>Size</th>
-              <th>Baby Length</th>
-              <th>Baby Weight</th>
-              <th>Knee Pad Alignment</th>
+              <th>Length</th>
+              <th>Weight</th>
+              <th>Best Stage</th>
             </tr>
           </thead>
           <tbody>
@@ -824,81 +1625,82 @@
               <td><strong>6–9 Months</strong></td>
               <td>26.0 – 28.5 in</td>
               <td>16.0 – 20.0 lbs</td>
-              <td>Tummy &amp; early hands-and-knees</td>
+              <td>Early tummy &amp; army crawlers</td>
             </tr>
             <tr id="row-9-12M">
               <td><strong>9–12 Months</strong></td>
               <td>28.5 – 30.5 in</td>
               <td>20.0 – 23.5 lbs</td>
-              <td>Active full-speed crawling</td>
+              <td>Active full-speed crawlers</td>
             </tr>
             <tr id="row-12-18M">
               <td><strong>12–18 Months</strong></td>
               <td>30.5 – 32.0 in</td>
               <td>23.5 – 26.5 lbs</td>
-              <td>Fast crawling &amp; early cruising</td>
+              <td>Fast crawlers &amp; early walkers</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="info-panel">
-        <h3>Breathable Fabric &amp; Laundry Durability</h3>
+        <h3>Built for Real Baby Days</h3>
         <p style="font-size: 0.9rem; color: var(--text-muted);">
-          Built for active crawlers, sensitive skin, and real-world diaper blowouts and food stains.
+          Soft on sensitive skin, cool enough for active play, and tough enough for daily laundry.
         </p>
         <ul class="spec-list">
-          <li><strong>Breathable 180 GSM Weight:</strong> 95% combed cotton, 5% spandex—light enough that active crawlers stay cool indoors.</li>
-          <li><strong>100% Hoodless &amp; Flat-Back:</strong> Safe crew neckline for supervised floor naps, plus zero bulky tails or spine spikes in car seats.</li>
-          <li><strong>Pull-Tested Attachments:</strong> Double-stitched ears and flat-printed trims tested to withstand teething tugs.</li>
-          <li><strong>Mess-Ready Washability:</strong> Machine-wash warm (up to 104°F / 40°C) with oxygen stain removers; silicone grips and water-based dyes hold strong.</li>
+          <li><strong>Cool 180 GSM Cotton:</strong> 95% combed cotton, 5% spandex—lightweight so babies don't overheat while crawling.</li>
+          <li><strong>No Hoods or Spine Bulk:</strong> Safe for floor naps and comfy when buckled into car seats or high chairs.</li>
+          <li><strong>Sturdy Double-Stitched Ears:</strong> Sewn tight so teething 9-month-olds can't pull anything loose.</li>
+          <li><strong>Warm-Wash Ready:</strong> Machine wash warm (up to 104°F) with stain removers—grips and colors stay put.</li>
         </ul>
         <div class="cert-badges">
-          <span class="cert-badge">CPSIA Compliant</span>
           <span class="cert-badge">180 GSM Breathable</span>
+          <span class="cert-badge">100% Hoodless</span>
           <span class="cert-badge">Food-Grade Silicone</span>
-          <span class="cert-badge">Nickel-Free 2-Way Zip</span>
+          <span class="cert-badge">2-Way Zipper</span>
         </div>
       </div>
     </div>
   </section>
+
   <section id="inspector" class="section reveal" style="padding-top: 10px;">
     <div class="inspector-card">
       <div>
-        <span class="mockup-tag">3-LAYER KNEE PROTECTION SYSTEM</span>
-        <h3 style="font-size: 1.65rem; margin-bottom: 10px;">Click Any Layer to Inspect Our Knee-Pad Build</h3>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">
-          Unlike strap-on knee pads that dig into chubby baby thighs or twist around ankles, Paddy Grips quilts three lightweight layers directly into the knee panel to protect developing joints.
+        <span class="mockup-tag">INSIDE THE KNEE PAD</span>
+        <h3 style="font-size: 1.6rem; margin-bottom: 10px;">Click Each Layer to See How It Works</h3>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">
+          Strap-on knee pads always slide down to the ankles or leave red elastic marks. We quilt three soft, flexible layers right into the knees so they stay put.
         </p>
         <div class="layer-tabs">
           <button type="button" class="layer-tab active" onclick="selectPadLayer(1, this)">1. Silicone Grip Dots</button>
-          <button type="button" class="layer-tab" onclick="selectPadLayer(2, this)">2. 6mm Impact Foam</button>
-          <button type="button" class="layer-tab" onclick="selectPadLayer(3, this)">3. Combed Cotton Lining</button>
+          <button type="button" class="layer-tab" onclick="selectPadLayer(2, this)">2. 6mm Soft Foam</button>
+          <button type="button" class="layer-tab" onclick="selectPadLayer(3, this)">3. Combed Cotton</button>
         </div>
         <div class="layer-detail-box">
-          <h4 id="layerTitle">Outer Layer: Food-Grade Silicone Traction Dots</h4>
+          <h4 id="layerTitle">Outer Layer: Food-Grade Silicone Grip Dots</h4>
           <p id="layerDesc">
-            Strategically spaced liquid silicone micro-dots create instant friction on slick hardwood, tile, and laminate—anchoring every knee push without catching on rugs.
+            Soft silicone dots give your baby real traction on wood, tile, and laminate so their knees don't slide out backward when they push forward.
           </p>
         </div>
       </div>
 
       <div class="diagram-frame">
-        <strong style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary-forest-dark);">
-          Interactive Knee-Pad Cross Section
+        <strong style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary-forest-dark);">
+          Tap a Layer Below
         </strong>
         <div class="layer-stack">
           <div class="layer-pill active-layer" id="pill-layer-1" onclick="selectPadLayer(1)">
             <strong>Layer 1: Silicone Grip Dots</strong>
-            <span>Floor Contact</span>
+            <span>Floor Grip</span>
           </div>
           <div class="layer-pill" id="pill-layer-2" onclick="selectPadLayer(2)">
-            <strong>Layer 2: 6mm Flexible Foam Core</strong>
-            <span>Joint Cushioning</span>
+            <strong>Layer 2: 6mm Cushion Foam</strong>
+            <span>Soft Landing</span>
           </div>
           <div class="layer-pill" id="pill-layer-3" onclick="selectPadLayer(3)">
-            <strong>Layer 3: Soft 180 GSM Cotton</strong>
-            <span>Next to Baby's Skin</span>
+            <strong>Layer 3: 180 GSM Cotton</strong>
+            <span>Next to Skin</span>
           </div>
         </div>
       </div>
@@ -906,164 +1708,144 @@
 
     <div id="compare" class="compare-box">
       <div class="section-header">
-        <h2>Why Parents Choose Paddy Grips</h2>
-        <p>Compare our all-in-one crawling onesie against regular baby clothes and strap-on knee pads.</p>
+        <h2>Why Parents Switch to Paddy Grips</h2>
+        <p>See how our all-in-one crawler stacks up against regular pants and strap-on pads.</p>
       </div>
       <table class="compare-table">
         <thead>
           <tr>
-            <th>Parent Priority</th>
-            <th>Paddy Grips Onesie</th>
+            <th>What Matters</th>
+            <th>Paddy Grips</th>
             <th>Regular Onesies</th>
-            <th>Strap-On Knee Pads</th>
+            <th>Strap-On Pads</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Built-In Joint Cushioning</td>
+            <td>Soft Knee Padding</td>
             <td>6mm Quilted Foam</td>
             <td>None</td>
-            <td>Bulky / Tight Elastic</td>
+            <td>Tight Elastic</td>
           </tr>
           <tr>
             <td>Hardwood &amp; Tile Grip</td>
-            <td>Silicone Traction Dots</td>
-            <td>Slippery Fabric</td>
-            <td>Small Grip Patch</td>
+            <td>Silicone Dots</td>
+            <td>Slippery Cotton</td>
+            <td>Tiny Grip Patch</td>
           </tr>
           <tr>
-            <td>Stays Centered on Knees</td>
-            <td>Sewn-In Stay-Put Fit</td>
+            <td>Stays Over Knees</td>
+            <td>Sewn-In Fit</td>
             <td>—</td>
-            <td>Twists &amp; Slides Down</td>
+            <td>Slides Down</td>
           </tr>
           <tr>
-            <td>Safe Sleep &amp; Car-Seat Back</td>
-            <td>100% Hoodless &amp; Flat</td>
+            <td>Nap &amp; Car-Seat Safe</td>
+            <td>No Hood / Flat Back</td>
             <td>Varies</td>
             <td>—</td>
           </tr>
           <tr>
-            <td>2:00 AM Diaper Changes</td>
-            <td>2-Way Bottom-Up Zip</td>
-            <td>Snaps / Top-Down</td>
-            <td>Extra Layer to Remove</td>
+            <td>Night Diaper Changes</td>
+            <td>2-Way Bottom Zip</td>
+            <td>Snaps / Top Zip</td>
+            <td>Extra Layer</td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section id="story" class="section reveal">
-    <div class="founder-box">
+  <section class="section reveal" style="padding-top: 10px;">
+    <div class="gift-banner">
       <div>
-        <span class="mockup-tag">OUR MISSION • HEALTHY KNEES FOR LIFE</span>
-        <h3 style="font-size: 1.55rem;">Helping Parents Protect Developing Knees Before Joint Problems Start</h3>
+        <span class="bundle-badge">Baby Shower &amp; Birthday Ready</span>
+        <h3 style="font-size: 1.45rem;">Buying as a Gift? We Make Exchanges Easy.</h3>
         <p>
-          Paddy Grips was created with a simple mission: help parents give their babies a safer, gentler start on today's hard wood, tile, and laminate floors. Infant knees absorb thousands of repetitive impacts during the crawling months—so we sewed shock-absorbing 6mm cushioning and slip-stopping silicone traction directly into playful, hoodless animal onesies to reduce early joint stress and help prevent bad knees as kids grow up.
+          Babies grow fast! Add a free gift note inside your cart, and if the recipient needs a different size, they can swap it free within 30 days—no receipt required.
         </p>
       </div>
-      <div class="cert-badges" style="margin-top:0;">
-        <span class="cert-badge">Early Joint Protection</span>
-        <span class="cert-badge">100% Hoodless Design</span>
-        <span class="cert-badge">Free 30-Day Size Exchanges</span>
-      </div>
-    </div>
-
-    <div class="testing-grid">
-      <div class="testing-card">
-        <h4>Cushions Thousands of Hard-Floor Impacts</h4>
-        <p>Soft 6mm quilted foam absorbs repetitive pressure on oak planks, porcelain tile, and laminate—protecting growing knees during active crawling sprints.</p>
-      </div>
-      <div class="testing-card">
-        <h4>Safe for Teething Crawlers &amp; Floor Naps</h4>
-        <p>Zero hoods, zero loose buttons, and double-stitched pull-tested ears give parents peace of mind when baby rolls onto their back or naps after play.</p>
-      </div>
-      <div class="testing-card">
-        <h4>Built for Real Laundry Cycles</h4>
-        <p>Tested through repeated warm washes and oxygen stain-remover treatments so diaper blowouts and purees wash out without peeling the knee grips.</p>
-      </div>
+      <a href="#fit-safety" class="btn-primary">Open Gift Size Guide</a>
     </div>
 
     <div class="vip-box">
       <div>
-        <span class="bundle-badge">Parent Welcome Offer</span>
-        <h3 style="font-size: 1.38rem; margin-bottom: 4px;">Get 10% Off Your First Paddy Grips Order</h3>
-        <p style="font-size: 0.92rem; color: #E3EFE8;">Join our parent list for restock alerts, new animal drops, and an instant welcome code (<strong>CRAWL10</strong>).</p>
+        <span class="bundle-badge">First Order Perk</span>
+        <h3 style="font-size: 1.38rem; margin-bottom: 4px;">Take 10% Off Your First Onesie</h3>
+        <p style="font-size: 0.92rem; color: #E3EFE8;">Join our parent list for restock alerts and use code <strong>CRAWL10</strong> at checkout.</p>
       </div>
       <form class="vip-form" onsubmit="handleVipSignup(event)">
-        <input type="email" id="vipEmail" required placeholder="Enter parent email..." />
-        <button type="submit" class="bundle-btn">Unlock 10% Off</button>
+        <input type="email" id="vipEmail" required placeholder="Enter your email..." />
+        <button type="submit" class="bundle-btn">Get 10% Off</button>
       </form>
     </div>
   </section>
 
   <section id="faq" class="section reveal" style="padding-top: 10px;">
     <div class="section-header">
-      <h2>Parent Care, Laundry &amp; Safety FAQ</h2>
+      <h2>Quick Parent Questions</h2>
     </div>
     <div class="faq-list">
       <div class="faq-item">
         <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          <span>How does Paddy Grips help protect my child's knees as they grow?</span>
+          <span>Can I wash these in warm water with stain removers?</span>
           <span>+</span>
         </button>
         <div class="faq-answer">
-          Crawling babies take thousands of steps directly on their knees across unforgiving hardwood, tile, and laminate floors. Our 6mm shock-absorbing foam core cushions every impact while our food-grade silicone grips prevent painful twisting slips—supporting healthy, stress-free joint development early on.
+          Yes! Zip it up, turn it inside out, and wash warm (up to 104°F) with baby detergent or oxygen stain removers for blowouts and food messes. Tumble dry low.
         </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          <span>Can I wash Paddy Grips in warm water with stain removers?</span>
+          <span>Why are there no hoods or bulky tails?</span>
           <span>+</span>
         </button>
         <div class="faq-answer">
-          Yes. Turn the onesie inside out, zip it up, and machine wash warm (up to 104°F / 40°C) with baby-safe detergent or oxygen stain removers for blowouts and food messes. Tumble dry low or hang dry.
+          Babies often doze off after floor play and spend lots of time in car seats and high chairs. Keeping the neckline hoodless and the back flat avoids overheating and spine bumps.
         </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          <span>Why are Paddy Grips completely hoodless and flat-backed?</span>
+          <span>How does the 2-way zipper help at 2:00 AM?</span>
           <span>+</span>
         </button>
         <div class="faq-answer">
-          Babies frequently fall asleep after active floor play and spend time in car seats and high chairs. Removing hoods eliminates suffocation or overheating risks, and keeping tails and spikes off the spine prevents uncomfortable pressure when lying back.
+          You can unzip from the ankle up so your baby's chest and arms stay warm and covered during middle-of-the-night diaper changes.
         </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          <span>How does the 2-way zipper work for night diaper changes?</span>
+          <span>What if I pick the wrong size?</span>
           <span>+</span>
         </button>
         <div class="faq-answer">
-          Our covered nickel-free zipper opens both from the top down (for easy dressing) and from the ankle up—so you can unzip just the legs at 2:00 AM without exposing your baby's chest to cold air.
+          Every order comes with free size exchanges for 30 days—even on gifts without a receipt. Just email support@paddygrips.com.
         </div>
       </div>
     </div>
   </section>
-
   <section id="contact" class="section reveal" style="padding-top: 10px;">
     <div class="section-header">
-      <h2>Contact the Paddy Grips Team</h2>
-      <p>Have a question about sizing, exchanges, or retail partnerships? Reach out anytime.</p>
+      <h2>Questions? Say Hello.</h2>
+      <p>Need help picking a size or swapping a gift? Send us a note anytime.</p>
     </div>
     <div class="contact-wrapper">
       <div class="contact-details-card">
-        <h3 style="font-size: 1.25rem; margin-bottom: 16px;">Customer Care Details</h3>
+        <h3 style="font-size: 1.25rem; margin-bottom: 16px;">Customer Care</h3>
         <div class="detail-block">
-          <h4>Parent Support Email</h4>
+          <h4>Email</h4>
           <a href="mailto:support@paddygrips.com">support@paddygrips.com</a>
         </div>
         <div class="detail-block">
-          <h4>Support Hours</h4>
-          <p>Monday – Friday, 9:00 AM – 5:00 PM PST</p>
+          <h4>Hours</h4>
+          <p>Mon – Fri, 9:00 AM – 5:00 PM PST</p>
         </div>
         <div class="detail-block">
           <h4>Shipping &amp; Exchanges</h4>
-          <p>$4.95 Flat-Rate U.S. Shipping (Free on $45+)<br />Free 30-Day Size Exchanges</p>
+          <p>$4.95 Flat U.S. Shipping (Free at $45+)<br />Free 30-Day Size Exchanges</p>
         </div>
         <div class="detail-block" style="margin-bottom:0;">
-          <h4>Mailing Address</h4>
+          <h4>Location</h4>
           <p>Paddy Grips Apparel LLC<br />Henderson, NV 89052, USA</p>
         </div>
       </div>
@@ -1072,26 +1854,26 @@
         <form id="contactForm" onsubmit="handleContactSubmit(event)">
           <div class="form-grid">
             <div class="form-group" style="margin-bottom:0;">
-              <label for="senderName">Parent or Buyer Name</label>
+              <label for="senderName">Your Name</label>
               <input type="text" id="senderName" required placeholder="Alex Morgan" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label for="senderEmail">Email Address</label>
+              <label for="senderEmail">Email</label>
               <input type="email" id="senderEmail" required placeholder="alex@example.com" />
             </div>
           </div>
           <div class="form-group">
-            <label for="inquiryTopic">Topic</label>
+            <label for="inquiryTopic">How can we help?</label>
             <select id="inquiryTopic">
               <option value="Sizing & Fit Help">Sizing &amp; Fit Help</option>
-              <option value="30-Day Free Size Exchange">30-Day Free Size Exchange</option>
-              <option value="Order Status & Shipping">Order Status &amp; Shipping</option>
-              <option value="Retail / Wholesale Inquiry">Retail / Wholesale Inquiry</option>
+              <option value="Free 30-Day Gift/Size Exchange">Free 30-Day Gift / Size Exchange</option>
+              <option value="Order & Shipping">Order &amp; Shipping</option>
+              <option value="Wholesale / Boutiques">Wholesale / Boutiques</option>
             </select>
           </div>
           <div class="form-group">
             <label for="senderMessage">Message</label>
-            <textarea id="senderMessage" rows="4" required placeholder="Share your baby's height/weight or how we can help!"></textarea>
+            <textarea id="senderMessage" rows="4" required placeholder="Tell us your baby's age/size or order details..."></textarea>
           </div>
           <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
           <div class="form-status" id="formStatus"></div>
@@ -1112,11 +1894,18 @@
           <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
         </div>
         <div class="cart-items" id="cartItems">
-          <p style="color: var(--text-muted); font-size: 0.95rem;">Your cart is empty. Pick an animal onesie or Custom 2-Pack to start!</p>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Your cart is empty. Pick an animal onesie or 2-Pack to get started!</p>
         </div>
       </div>
 
       <div class="cart-footer">
+        <div class="gift-note-box">
+          <label>
+            <input type="checkbox" id="giftCheck" onchange="toggleGiftNote()" />
+            <span>Sending as a gift? Add a free gift note</span>
+          </label>
+          <input type="text" id="giftNoteInput" maxlength="120" placeholder="Write your baby shower or birthday note..." />
+        </div>
         <div class="promo-row">
           <input type="text" id="promoInput" placeholder="Promo code (try CRAWL10)" />
           <button type="button" onclick="applyPromoCode()">Apply</button>
@@ -1147,12 +1936,12 @@
   <div class="modal-overlay" id="quickViewModal" onclick="closeModalOutside(event, 'quickViewModal')">
     <div class="modal-box">
       <div class="cart-header" style="margin-bottom:16px;">
-        <h3 id="qvTitle">Product Specs</h3>
+        <h3 id="qvTitle">Onesie Details</h3>
         <button type="button" class="close-cart" onclick="closeModal('quickViewModal')">×</button>
       </div>
       <p id="qvDesc" style="color:var(--text-muted); font-size:0.95rem; margin-bottom:14px;"></p>
       <ul id="qvBullets" class="spec-list" style="margin-bottom:20px;"></ul>
-      <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('quickViewModal')">Done Viewing</button>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('quickViewModal')">Got It</button>
     </div>
   </div>
 
@@ -1170,20 +1959,20 @@
     <div class="footer-grid">
       <div>
         <h4>Paddy Grips</h4>
-        <p>Hoodless, flat-backed animal crawling onesies engineered to protect developing knees on hard floors.</p>
+        <p>Hoodless animal crawling onesies with sewn-in knee padding and silicone grips.</p>
       </div>
       <div>
-        <h4>Animal Collection</h4>
-        <a href="#shop">Cozy Bear Onesie ($34)</a>
-        <a href="#shop">Leapfrog Onesie ($34)</a>
-        <a href="#shop">Little Lion Onesie ($34)</a>
-        <a href="#shop">Dino Explorer Onesie ($36)</a>
+        <h4>Shop</h4>
+        <a href="#shop">Cozy Bear ($34)</a>
+        <a href="#shop">Leapfrog ($34)</a>
+        <a href="#shop">Little Lion ($34)</a>
+        <a href="#shop">Dino Explorer ($36)</a>
       </div>
       <div>
-        <h4>Fit &amp; Support</h4>
-        <a href="#fit-safety">Fun Baby Size Finder</a>
-        <a href="#inspector">3-Layer Knee-Pad Tech</a>
-        <a href="#faq">Laundry &amp; Safety FAQ</a>
+        <h4>Help</h4>
+        <a href="#fit-safety">Size &amp; Gift Finder</a>
+        <a href="#inspector">Inside the Knee Pad</a>
+        <a href="#faq">Care &amp; Safety FAQ</a>
         <a href="#contact">support@paddygrips.com</a>
       </div>
       <div>
@@ -1191,7 +1980,7 @@
         <a href="#privacy-policy" onclick="openPolicy('privacy')">Privacy Policy</a>
         <a href="#terms-of-service" onclick="openPolicy('terms')">Terms of Service</a>
         <a href="#shipping-policy" onclick="openPolicy('shipping')">Shipping Policy</a>
-        <a href="#refund-policy" onclick="openPolicy('refund')">Return &amp; Exchange Policy</a>
+        <a href="#refund-policy" onclick="openPolicy('refund')">30-Day Gift &amp; Size Exchanges</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1207,274 +1996,218 @@
       supportEmail: "support@paddygrips.com"
     };
 
+    const PRODUCTS = [
+      { id: 1, name: "Cozy Bear Onesie", short: "Cozy Bear", price: 34 },
+      { id: 2, name: "Leapfrog Onesie", short: "Leapfrog", price: 34 },
+      { id: 3, name: "Little Lion Onesie", short: "Little Lion", price: 34 },
+      { id: 4, name: "Dino Explorer Onesie", short: "Dino Explorer", price: 36 }
+    ];
+
     const HERO_ANIMALS = {
       bear: {
-        tag: "HOODLESS • FLAT-BACK COMFORT",
+        tag: "HOODLESS • CAR-SEAT FRIENDLY",
         title: "Cozy Bear Crawling Onesie",
-        desc: "Double-stitched pull-tested bear ears on a safe crew neckline + footless toe-grip cuffs.",
-        svg: '<svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block;margin:6px auto 12px;"><rect x="46" y="22" width="68" height="94" rx="28" fill="#8C5E3C"/><circle cx="52" cy="24" r="14" fill="#8C5E3C"/><circle cx="108" cy="24" r="14" fill="#8C5E3C"/><line x1="80" y1="36" x2="80" y2="108" stroke="#FBF8F3" stroke-width="3" stroke-dasharray="4 4"/><rect x="52" y="74" width="22" height="26" rx="8" fill="#E09132"/><rect x="86" y="74" width="22" height="26" rx="8" fill="#E09132"/><circle class="pulse-dot" cx="63" cy="83" r="2.8" fill="#FFFFFF"/><circle class="pulse-dot" cx="63" cy="91" r="2.8" fill="#FFFFFF"/><circle class="pulse-dot" cx="97" cy="83" r="2.8" fill="#FFFFFF"/><circle class="pulse-dot" cx="97" cy="91" r="2.8" fill="#FFFFFF"/></svg>'
+        desc: "Soft cocoa cotton with double-stitched bear ears and bare-toe ankle cuffs.",
+        svg: '<svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block;margin:6px auto 12px;"><rect x="46" y="22" width="68" height="94" rx="28" fill="#8C5E3C"/><circle cx="52" cy="24" r="14" fill="#8C5E3C"/><circle cx="108" cy="24" r="14" fill="#8C5E3C"/><line x1="80" y1="36" x2="80" y2="108" stroke="#FCF8F2" stroke-width="3" stroke-dasharray="4 4"/><rect x="52" y="74" width="22" height="26" rx="8" fill="#F2A33C"/><rect x="86" y="74" width="22" height="26" rx="8" fill="#F2A33C"/><circle class="pulse-dot" cx="63" cy="83" r="2.8" fill="#FFFFFF"/><circle class="pulse-dot" cx="63" cy="91" r="2.8" fill="#FFFFFF"/><circle class="pulse-dot" cx="97" cy="83" r="2.8" fill="#FFFFFF"/><circle class="pulse-dot" cx="97" cy="91" r="2.8" fill="#FFFFFF"/></svg>'
       },
       frog: {
-        tag: "100% HOODLESS • EMBROIDERED ART",
+        tag: "100% HOODLESS • BREATHABLE COTTON",
         title: "Leapfrog Crawling Onesie",
-        desc: "Breathable 180 GSM meadow-green cotton with embroidered frog crest and lily-pad knee grips.",
-        svg: '<svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block;margin:6px auto 12px;"><rect x="46" y="22" width="68" height="94" rx="28" fill="#5B9A68"/><circle cx="62" cy="44" r="8" fill="#FFFFFF"/><circle cx="98" cy="44" r="8" fill="#FFFFFF"/><circle cx="62" cy="44" r="3.5" fill="#1E2321"/><circle cx="98" cy="44" r="3.5" fill="#1E2321"/><rect x="52" y="74" width="22" height="26" rx="8" fill="#A8D5BA"/><rect x="86" y="74" width="22" height="26" rx="8" fill="#A8D5BA"/><circle class="pulse-dot" cx="63" cy="83" r="2.8" fill="#1E2321"/><circle class="pulse-dot" cx="97" cy="83" r="2.8" fill="#1E2321"/></svg>'
+        desc: "Meadow-green cotton with an embroidered frog crest and lily-pad knee grips.",
+        svg: '<svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block;margin:6px auto 12px;"><rect x="46" y="22" width="68" height="94" rx="28" fill="#5B9A68"/><circle cx="62" cy="44" r="8" fill="#FFFFFF"/><circle cx="98" cy="44" r="8" fill="#FFFFFF"/><circle cx="62" cy="44" r="3.5" fill="#1C221F"/><circle cx="98" cy="44" r="3.5" fill="#1C221F"/><rect x="52" y="74" width="22" height="26" rx="8" fill="#A8D5BA"/><rect x="86" y="74" width="22" height="26" rx="8" fill="#A8D5BA"/><circle class="pulse-dot" cx="63" cy="83" r="2.8" fill="#1C221F"/><circle class="pulse-dot" cx="97" cy="83" r="2.8" fill="#1C221F"/></svg>'
       },
       lion: {
-        tag: "CAR-SEAT FRIENDLY • FLAT BACK",
+        tag: "CAR-SEAT SAFE • FLAT BACK",
         title: "Little Lion Crawling Onesie",
-        desc: "Soft stitched collar mane fringe with flat-printed back tail and extra-grippy paw knee pads.",
-        svg: '<svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block;margin:6px auto 12px;"><rect x="46" y="22" width="68" height="94" rx="28" fill="#E8A848"/><rect x="44" y="20" width="72" height="16" rx="8" fill="#D46A4E"/><rect x="52" y="74" width="22" height="26" rx="8" fill="#3E6B52"/><rect x="86" y="74" width="22" height="26" rx="8" fill="#3E6B52"/><circle class="pulse-dot" cx="63" cy="87" r="3" fill="#FFFFFF"/><circle class="pulse-dot" cx="97" cy="87" r="3" fill="#FFFFFF"/></svg>'
+        desc: "Golden-amber suit with soft collar mane trim and paw-print knee grips.",
+        svg: '<svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block;margin:6px auto 12px;"><rect x="46" y="22" width="68" height="94" rx="28" fill="#E8A848"/><rect x="44" y="20" width="72" height="16" rx="8" fill="#E06B50"/><rect x="52" y="74" width="22" height="26" rx="8" fill="#35684E"/><rect x="86" y="74" width="22" height="26" rx="8" fill="#35684E"/><circle class="pulse-dot" cx="63" cy="87" r="3" fill="#FFFFFF"/><circle class="pulse-dot" cx="97" cy="87" r="3" fill="#FFFFFF"/></svg>'
       },
       dino: {
-        tag: "SIDE-SEAM SPIKES • ZERO SPINE BULK",
+        tag: "SIDE-SEAM SPIKES • NO SPINE BULK",
         title: "Dino Explorer Crawling Onesie",
-        desc: "Slate-teal dino suit with soft side-seam felt spikes so babies can lie flat on their backs comfortably.",
-        svg: '<svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block;margin:6px auto 12px;"><polygon points="46,42 32,50 46,58" fill="#E09132"/><polygon points="46,66 32,74 46,82" fill="#E09132"/><rect x="46" y="22" width="68" height="94" rx="28" fill="#4B7F8C"/><rect x="52" y="74" width="22" height="26" rx="8" fill="#E09132"/><rect x="86" y="74" width="22" height="26" rx="8" fill="#E09132"/><circle class="pulse-dot" cx="63" cy="87" r="3" fill="#FFFFFF"/><circle class="pulse-dot" cx="97" cy="87" r="3" fill="#FFFFFF"/></svg>'
+        desc: "Slate-teal dino suit with soft side spikes so babies lie flat comfortably.",
+        svg: '<svg width="165" height="150" viewBox="0 0 160 150" fill="none" style="display:block;margin:6px auto 12px;"><polygon points="46,42 32,50 46,58" fill="#F2A33C"/><polygon points="46,66 32,74 46,82" fill="#F2A33C"/><rect x="46" y="22" width="68" height="94" rx="28" fill="#4B7F8C"/><rect x="52" y="74" width="22" height="26" rx="8" fill="#F2A33C"/><rect x="86" y="74" width="22" height="26" rx="8" fill="#F2A33C"/><circle class="pulse-dot" cx="63" cy="87" r="3" fill="#FFFFFF"/><circle class="pulse-dot" cx="97" cy="87" r="3" fill="#FFFFFF"/></svg>'
       }
     };
 
     const PRODUCT_SPECS = {
-      1: {
-        title: "Cozy Bear Crawling Onesie — Full Specs",
-        desc: "Designed to protect growing knees on slick floors without hoods or bulky back attachments.",
-        bullets: [
-          "100% hoodless crew neckline with covered nickel-free 2-way zipper",
-          "Double-stitched shoulder bear ears pull-tested for teething safety",
-          "6mm quilted foam knee pads + food-grade silicone grip dots",
-          "180 GSM breathable 95% combed cotton / 5% spandex with footless cuffs"
-        ]
-      },
-      2: {
-        title: "Leapfrog Crawling Onesie — Full Specs",
-        desc: "Playful meadow-green crawler engineered for cool comfort and natural toe push-off.",
-        bullets: [
-          "100% hoodless design—safe for supervised floor naps",
-          "Flat embroidered frog chest emblem with soft backing",
-          "Lily-pad silicone traction dots prevent backward knee slips",
-          "Machine-wash warm (104°F) with baby-safe stain removers"
-        ]
-      },
-      3: {
-        title: "Little Lion Crawling Onesie — Full Specs",
-        desc: "Warm golden-amber crawler built for high chairs, car seats, and living room sprints.",
-        bullets: [
-          "Soft stitched collar mane fringe + completely flat back",
-          "2-way bottom-up zipper for fast 2:00 AM diaper changes",
-          "Reinforced paw-print silicone knee grips",
-          "Free 30-day size exchanges for exact knee-pad alignment"
-        ]
-      },
-      4: {
-        title: "Dino Explorer Crawling Onesie — Full Specs",
-        desc: "Our signature slate-teal dino suit with spine-safe side-seam spikes.",
-        bullets: [
-          "Soft felt spikes sewn along the side seam—zero pressure when lying flat",
-          "100% hoodless neckline with soft zipper chin guard",
-          "6mm shock-absorbing knee pads with high-traction silicone dots",
-          "Footless ankle cuffs let bare toes grip hardwood and tile"
-        ]
-      }
+      1: { title: "Cozy Bear Onesie", desc: "Soft cocoa cotton built for daily floor play.", bullets: ["100% hoodless crew neck with 2-way zipper", "Double-stitched shoulder bear ears", "6mm knee padding + silicone grip dots"] },
+      2: { title: "Leapfrog Onesie", desc: "Cool 180 GSM meadow-green cotton crawler.", bullets: ["No hood—safe for supervised naps", "Soft-backed embroidered frog crest", "Warm-wash & stain-remover friendly"] },
+      3: { title: "Little Lion Onesie", desc: "Golden-amber crawler with a flat, car-seat-safe back.", bullets: ["Soft collar mane trim with zero spine bulk", "Bottom-up 2-way zip for night changes", "Bare-toe cuffs for natural floor push-off"] },
+      4: { title: "Dino Explorer Onesie", desc: "Slate-teal dino suit with side-seam felt spikes.", bullets: ["Side-seam spikes let baby lie flat on their back", "6mm cushioned knees with silicone dots", "Free 30-day size exchanges (even on gifts)"] }
     };
+
     const PAD_LAYERS = {
-      1: {
-        title: "Outer Layer: Food-Grade Silicone Traction Dots",
-        desc: "Strategically spaced liquid silicone micro-dots create instant friction on slick hardwood, tile, and laminate—anchoring every knee push without catching on rugs."
-      },
-      2: {
-        title: "Middle Layer: 6mm Flexible Impact Foam Core",
-        desc: "Lightweight, EVA-free cushioning absorbs repetitive hard-floor impact to protect developing joints while bending effortlessly as your baby crawls."
-      },
-      3: {
-        title: "Inner Layer: Breathable 180 GSM Combed Cotton",
-        desc: "Ultra-soft 95% combed cotton and 5% spandex sits smoothly against sensitive skin—eliminating the tight elastic bands and chafing of strap-on pads."
-      }
+      1: { title: "Outer Layer: Food-Grade Silicone Grip Dots", desc: "Soft silicone dots give your baby real traction on wood, tile, and laminate so their knees don't slide out backward when they push forward." },
+      2: { title: "Middle Layer: 6mm Cushion Foam", desc: "Lightweight, flexible padding softens hard floors without bulky knee straps." },
+      3: { title: "Inner Layer: 180 GSM Combed Cotton", desc: "Breathable 95% cotton / 5% spandex feels smooth on sensitive skin and keeps active crawlers cool." }
     };
 
     const POLICIES = {
-      privacy: {
-        title: "Privacy Policy",
-        body: "Paddy Grips Apparel LLC respects your family's privacy. We collect only the contact, shipping, and order details necessary to fulfill your purchase and provide customer support. We never sell or rent customer information to third parties. Payments are processed securely through encrypted PCI-compliant payment providers."
-      },
-      terms: {
-        title: "Terms of Service",
-        body: "By placing an order on Paddy Grips, you agree to our standard store terms. All garment measurements and age ranges are provided as guidance; please use our Baby Size Finder or contact support@paddygrips.com for fit assistance."
-      },
-      shipping: {
-        title: "Shipping Policy",
-        body: "Orders ship within 1–2 business days from our U.S. fulfillment center. Single onesie orders ship for a flat rate of $4.95 via USPS Ground Advantage. Orders of $45 or more—including all Crawling 2-Packs ($62)—automatically receive FREE U.S. shipping."
-      },
-      refund: {
-        title: "30-Day Return & Free Size Exchange Policy",
-        body: "If the knee pads do not align cleanly with your baby's knees, contact support@paddygrips.com within 30 days of delivery for a completely free size exchange. Unworn, unwashed items with tags attached may also be returned within 30 days for a full refund."
-      }
+      privacy: { title: "Privacy Policy", body: "Paddy Grips Apparel LLC collects only the details needed to ship your order and help with exchanges. We never sell or share your information." },
+      terms: { title: "Terms of Service", body: "By ordering from Paddy Grips, you agree to our standard store terms. Use our Size & Gift Finder or email support@paddygrips.com anytime for fit help." },
+      shipping: { title: "Shipping Policy", body: "Orders ship in 1–2 business days. Single onesies ship for $4.95 flat rate; orders $45+ (including all $62 2-Packs) ship FREE in the U.S." },
+      refund: { title: "30-Day Gift & Size Exchanges", body: "Need another size? Email support@paddygrips.com within 30 days for a free exchange—even on gifts without a receipt. Unworn items can also be returned for a full refund." }
     };
 
     let promoDiscountPct = 0;
     const selectedSizes = { 1: "6-9M", 2: "6-9M", 3: "6-9M", 4: "6-9M" };
     let cart = [];
 
+    (function initBundles() {
+      const sizes = [["6-9M", "6–9M"], ["9-12M", "9–12M"], ["12-18M", "12–18M"]];
+      const s1 = document.getElementById("bundlePick1");
+      const s2 = document.getElementById("bundlePick2");
+      PRODUCTS.forEach(function(p) {
+        sizes.forEach(function(sz) {
+          const val = p.id + "|" + p.name + "|" + p.price + "|" + sz[0];
+          const txt = p.short + " (" + sz[1] + ")";
+          s1.add(new Option(txt, val));
+          s2.add(new Option(txt, val));
+        });
+      });
+      s2.selectedIndex = 9;
+    })();
+
     function switchHeroAnimal(key, btn) {
-      const data = HERO_ANIMALS[key];
-      document.getElementById("heroAnimalTag").textContent = data.tag;
-      document.getElementById("heroAnimalTitle").textContent = data.title;
-      document.getElementById("heroAnimalDesc").textContent = data.desc;
-      document.getElementById("heroSvgContainer").innerHTML = data.svg;
+      const d = HERO_ANIMALS[key];
+      document.getElementById("heroAnimalTag").textContent = d.tag;
+      document.getElementById("heroAnimalTitle").textContent = d.title;
+      document.getElementById("heroAnimalDesc").textContent = d.desc;
+      document.getElementById("heroSvgContainer").innerHTML = d.svg;
       document.querySelectorAll(".animal-tab").forEach(function(t) { t.classList.remove("active"); });
       btn.classList.add("active");
     }
 
-    function selectSize(productId, sizeLabel, btn) {
-      selectedSizes[productId] = sizeLabel;
+    function selectSize(id, sz, btn) {
+      selectedSizes[id] = sz;
       btn.parentElement.querySelectorAll(".size-pill").forEach(function(p) { p.classList.remove("active"); });
       btn.classList.add("active");
     }
 
-    function addToCart(name, price, productId, customSize) {
-      const size = customSize || selectedSizes[productId];
-      const title = name + " (" + size + ")";
-      const existing = cart.find(function(item) { return item.title === title; });
-      if (existing) { existing.qty += 1; } else { cart.push({ id: productId, title: title, price: price, qty: 1 }); }
+    function addToCart(name, price, id, customSize) {
+      const sz = customSize || selectedSizes[id];
+      const title = name + " (" + sz + ")";
+      const hit = cart.find(function(i) { return i.title === title; });
+      if (hit) hit.qty += 1; else cart.push({ id: id, title: title, price: price, qty: 1 });
       updateCartUI();
       toggleCart(true);
     }
 
     function addCustomBundle() {
-      const p1 = document.getElementById("bundlePick1").value.split("|");
-      const p2 = document.getElementById("bundlePick2").value.split("|");
-      addToCart(p1[1], Number(p1[2]), Number(p1[0]), p1[3]);
-      addToCart(p2[1], Number(p2[2]), Number(p2[0]), p2[3]);
+      const a = document.getElementById("bundlePick1").value.split("|");
+      const b = document.getElementById("bundlePick2").value.split("|");
+      addToCart(a[1], Number(a[2]), Number(a[0]), a[3]);
+      addToCart(b[1], Number(b[2]), Number(b[0]), b[3]);
     }
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCartUI();
-    }
+    function removeFromCart(idx) { cart.splice(idx, 1); updateCartUI(); }
 
     function applyPromoCode() {
       const code = document.getElementById("promoInput").value.trim().toUpperCase();
-      if (code === "CRAWL10") {
-        promoDiscountPct = 0.10;
-        alert("Code CRAWL10 applied! 10% off added to your cart.");
-      } else {
-        promoDiscountPct = 0;
-        alert("Enter valid code CRAWL10 for 10% off.");
-      }
+      promoDiscountPct = code === "CRAWL10" ? 0.10 : 0;
+      alert(promoDiscountPct ? "CRAWL10 applied! 10% off your cart." : "Try code CRAWL10 for 10% off.");
       updateCartUI();
     }
 
-    function calculateTotals() {
-      const unitPrices = [];
-      cart.forEach(function(item) {
-        for (let i = 0; i < item.qty; i++) { unitPrices.push(item.price); }
-      });
-      unitPrices.sort(function(a, b) { return b - a; });
-      const rawTotal = unitPrices.reduce(function(s, p) { return s + p; }, 0);
-      const pairs = Math.floor(unitPrices.length / 2);
-      let bundledTotal = pairs * 62;
-      for (let i = pairs * 2; i < unitPrices.length; i++) { bundledTotal += unitPrices[i]; }
-      const promoOff = bundledTotal * promoDiscountPct;
-      const merchTotal = Math.max(0, bundledTotal - promoOff);
-      const shipping = merchTotal === 0 ? 0 : (merchTotal >= 45 ? 0 : 4.95);
-      return {
-        qty: unitPrices.length,
-        savings: rawTotal - merchTotal,
-        merchTotal: merchTotal,
-        shipping: shipping,
-        grandTotal: merchTotal + shipping
-      };
+    function toggleGiftNote() {
+      const box = document.getElementById("giftNoteInput");
+      box.style.display = document.getElementById("giftCheck").checked ? "block" : "none";
     }
 
+    function calculateTotals() {
+      const prices = [];
+      cart.forEach(function(i) { for (let n = 0; n < i.qty; n++) prices.push(i.price); });
+      prices.sort(function(a, b) { return b - a; });
+      const raw = prices.reduce(function(s, p) { return s + p; }, 0);
+      const pairs = Math.floor(prices.length / 2);
+      let bundled = pairs * 62;
+      for (let i = pairs * 2; i < prices.length; i++) bundled += prices[i];
+      const merch = Math.max(0, bundled * (1 - promoDiscountPct));
+      const ship = merch === 0 ? 0 : (merch >= 45 ? 0 : 4.95);
+      return { qty: prices.length, savings: raw - merch, merch: merch, ship: ship, total: merch + ship };
+    }
     function updateCartUI() {
-      const totals = calculateTotals();
-      document.getElementById("cartCount").textContent = totals.qty;
-      document.getElementById("shippingFeeText").textContent = totals.merchTotal === 0 ? "$0.00" : (totals.shipping === 0 ? "FREE" : "$4.95");
-      document.getElementById("cartSubtotal").textContent = "$" + totals.grandTotal.toFixed(2);
+      const t = calculateTotals();
+      document.getElementById("cartCount").textContent = t.qty;
+      document.getElementById("shippingFeeText").textContent = t.merch === 0 ? "$0.00" : (t.ship === 0 ? "FREE" : "$4.95");
+      document.getElementById("cartSubtotal").textContent = "$" + t.total.toFixed(2);
 
-      const savingsRow = document.getElementById("savingsRow");
-      if (totals.savings > 0) {
-        savingsRow.style.display = "flex";
-        document.getElementById("savingsAmount").textContent = "-$" + totals.savings.toFixed(2);
-      } else {
-        savingsRow.style.display = "none";
-      }
-
-      const pct = Math.min(100, (totals.merchTotal / 45) * 100);
-      document.getElementById("meterFill").style.width = pct + "%";
-      document.getElementById("shippingText").textContent = totals.merchTotal >= 45
+      const sRow = document.getElementById("savingsRow");
+      sRow.style.display = t.savings > 0 ? "flex" : "none";
+      document.getElementById("savingsAmount").textContent = "-$" + t.savings.toFixed(2);
+      document.getElementById("meterFill").style.width = Math.min(100, (t.merch / 45) * 100) + "%";
+      document.getElementById("shippingText").textContent = t.merch >= 45
         ? "You unlocked FREE U.S. Shipping!"
-        : "Add $" + (45 - totals.merchTotal).toFixed(2) + " more for FREE U.S. Shipping ($4.95 flat rate below $45)";
+        : "Add $" + (45 - t.merch).toFixed(2) + " more for FREE U.S. Shipping ($4.95 flat below $45)";
 
-      const itemsEl = document.getElementById("cartItems");
-      itemsEl.innerHTML = "";
-      if (cart.length === 0) {
-        itemsEl.innerHTML = '<p style="color:var(--text-muted);font-size:0.95rem;">Your cart is empty. Pick an animal onesie or Custom 2-Pack to start!</p>';
+      const list = document.getElementById("cartItems");
+      list.innerHTML = "";
+      if (!cart.length) {
+        list.innerHTML = '<p style="color:var(--text-muted);font-size:0.95rem;">Your cart is empty. Pick an animal onesie or 2-Pack to get started!</p>';
         return;
       }
-
       cart.forEach(function(item, idx) {
         const row = document.createElement("div");
         row.className = "cart-item";
         row.innerHTML = '<div><strong>' + item.title + '</strong><div style="font-size:0.85rem;color:var(--text-muted);">Qty: ' + item.qty + ' × $' + item.price + '</div></div>';
-        const rmBtn = document.createElement("button");
-        rmBtn.textContent = "Remove";
-        rmBtn.style.cssText = "background:none;border:none;color:#D46A4E;font-weight:700;cursor:pointer;";
-        rmBtn.onclick = function() { removeFromCart(idx); };
-        row.appendChild(rmBtn);
-        itemsEl.appendChild(row);
+        const btn = document.createElement("button");
+        btn.textContent = "Remove";
+        btn.style.cssText = "background:none;border:none;color:#E06B50;font-weight:700;cursor:pointer;";
+        btn.onclick = function() { removeFromCart(idx); };
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+    }
+
+    function setCalcMode(mode) {
+      const isGift = mode === "gift";
+      document.getElementById("modeParentBtn").classList.toggle("active", !isGift);
+      document.getElementById("modeGiftBtn").classList.toggle("active", isGift);
+      document.getElementById("parentCalcInputs").style.display = isGift ? "none" : "grid";
+      document.getElementById("giftStageGrid").style.display = isGift ? "grid" : "none";
+      document.getElementById("calcPromptTitle").textContent = isGift ? "Pick the baby's stage:" : "Type height or weight:";
+      document.getElementById("calcResultCard").style.display = "none";
+    }
+
+    function renderSizeResult(rec, label, badgeText) {
+      document.querySelectorAll(".size-table tr").forEach(function(r) { r.classList.remove("highlight-row"); });
+      document.getElementById("row-" + rec).classList.add("highlight-row");
+      const card = document.getElementById("calcResultCard");
+      card.style.display = "block";
+      document.getElementById("calcBadge").textContent = badgeText;
+      document.getElementById("calcHeading").textContent = "Oh! You need size " + label + "!";
+      document.getElementById("calcSubtext").textContent = "Pick an animal below to add it in " + label + ":";
+      const picks = document.getElementById("calcQuickPicks");
+      picks.innerHTML = "";
+      PRODUCTS.forEach(function(p) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quick-pick-btn";
+        b.textContent = "+ " + p.short + " ($" + p.price + ")";
+        b.onclick = function() { addToCart(p.name, p.price, p.id, rec); };
+        picks.appendChild(b);
       });
     }
 
     function calculateBabySize() {
       const h = parseFloat(document.getElementById("babyHeight").value);
       const w = parseFloat(document.getElementById("babyWeight").value);
-      const card = document.getElementById("calcResultCard");
-      const picksEl = document.getElementById("calcQuickPicks");
-      document.querySelectorAll(".size-table tr").forEach(function(r) { r.classList.remove("highlight-row"); });
-
-      if (!h && !w) {
-        card.style.display = "block";
-        document.getElementById("calcBadge").textContent = "QUICK TIP";
-        document.getElementById("calcHeading").textContent = "Pop in your baby's height or weight!";
-        document.getElementById("calcSubtext").textContent = "Enter even one number above and we will show you the exact size to pick.";
-        picksEl.innerHTML = "";
-        return;
-      }
-
-      let rec = "9-12M";
-      let label = "9–12 Months";
+      if (!h && !w) { alert("Enter a height or weight first—or switch to Buying as a Gift!"); return; }
+      let rec = "9-12M", label = "9–12 Months";
       if ((h && h <= 28.5) || (!h && w <= 20)) { rec = "6-9M"; label = "6–9 Months"; }
       else if ((h && h > 30.5) || (!h && w > 23.5)) { rec = "12-18M"; label = "12–18 Months"; }
-
-      document.getElementById("row-" + rec).classList.add("highlight-row");
-      card.style.display = "block";
-      document.getElementById("calcBadge").textContent = "EXACT KNEE-PAD MATCH";
-      document.getElementById("calcHeading").textContent = "Oh! You need size " + label + "!";
-      document.getElementById("calcSubtext").textContent = "Choose from these options below to add your favorite animal in " + label + " right now:";
-
-      const options = [
-        { id: 1, name: "Cozy Bear Onesie", label: "+ Cozy Bear ($34)", price: 34 },
-        { id: 2, name: "Leapfrog Onesie", label: "+ Leapfrog ($34)", price: 34 },
-        { id: 3, name: "Little Lion Onesie", label: "+ Little Lion ($34)", price: 34 },
-        { id: 4, name: "Dino Explorer Onesie", label: "+ Dino Explorer ($36)", price: 36 }
-      ];
-      picksEl.innerHTML = "";
-      options.forEach(function(opt) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "quick-pick-btn";
-        btn.textContent = opt.label;
-        btn.onclick = function() { addToCart(opt.name, opt.price, opt.id, rec); };
-        picksEl.appendChild(btn);
-      });
+      renderSizeResult(rec, label, "EXACT FIT MATCH");
     }
 
-    function selectPadLayer(num, tabBtn) {
+    function pickGiftSize(rec, label) {
+      renderSizeResult(rec, label, "GIFT SIZE MATCH");
+    }
+
+    function selectPadLayer(num, btn) {
       document.getElementById("layerTitle").textContent = PAD_LAYERS[num].title;
       document.getElementById("layerDesc").textContent = PAD_LAYERS[num].desc;
-      document.querySelectorAll(".layer-tab").forEach(function(t) { t.classList.remove("active"); });
-      if (tabBtn) { tabBtn.classList.add("active"); }
-      else { document.querySelectorAll(".layer-tab")[num - 1].classList.add("active"); }
+      document.querySelectorAll(".layer-tab").forEach(function(t, i) { t.classList.toggle("active", btn ? t === btn : i === num - 1); });
       document.querySelectorAll(".layer-pill").forEach(function(p) { p.classList.remove("active-layer"); });
       document.getElementById("pill-layer-" + num).classList.add("active-layer");
     }
@@ -1485,11 +2218,7 @@
       document.getElementById("qvDesc").textContent = info.desc;
       const ul = document.getElementById("qvBullets");
       ul.innerHTML = "";
-      info.bullets.forEach(function(b) {
-        const li = document.createElement("li");
-        li.textContent = b;
-        ul.appendChild(li);
-      });
+      info.bullets.forEach(function(b) { const li = document.createElement("li"); li.textContent = b; ul.appendChild(li); });
       document.getElementById("quickViewModal").classList.add("open");
     }
 
@@ -1501,9 +2230,9 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function closeModalOutside(e, id) { if (e.target.id === id) closeModal(id); }
-    function toggleCart(forceOpen) {
+    function toggleCart(open) {
       const el = document.getElementById("cartOverlay");
-      if (forceOpen === true) el.classList.add("open"); else el.classList.toggle("open");
+      if (open === true) el.classList.add("open"); else el.classList.toggle("open");
     }
     function closeCartOnOutside(e) { if (e.target.id === "cartOverlay") toggleCart(); }
     function toggleMobileNav() { document.getElementById("mobileNavOverlay").classList.toggle("open"); }
@@ -1511,63 +2240,40 @@
 
     function handleVipSignup(e) {
       e.preventDefault();
-      alert("Welcome to Paddy Grips! Use promo code CRAWL10 in your cart for 10% off.");
+      alert("You're in! Use code CRAWL10 in your cart for 10% off.");
       e.target.reset();
     }
 
     function handleCheckout() {
-      const totals = calculateTotals();
-      if (totals.qty === 0) { alert("Add an animal onesie to your cart first!"); return; }
-      if (totals.qty === 2 && STORE_CONFIG.bundle2PackUrl) { window.location.href = STORE_CONFIG.bundle2PackUrl; return; }
-      if (totals.qty === 1 && cart.length === 1 && STORE_CONFIG.productLinks[cart[0].id]) { window.location.href = STORE_CONFIG.productLinks[cart[0].id]; return; }
+      const t = calculateTotals();
+      if (!t.qty) { alert("Add a onesie to your cart first!"); return; }
       if (STORE_CONFIG.checkoutUrl) { window.location.href = STORE_CONFIG.checkoutUrl; return; }
-      alert("Checkout Ready ($" + totals.grandTotal.toFixed(2) + ")!\n\nPaste your client's Stripe Payment Link or Shopify URL into STORE_CONFIG.checkoutUrl to go live.");
+      alert("Cart Ready ($" + t.total.toFixed(2) + ")! Connect your Stripe or Shopify checkout link in STORE_CONFIG to accept orders.");
     }
 
     function handleContactSubmit(e) {
       e.preventDefault();
-      const statusEl = document.getElementById("formStatus");
-      const payload = {
-        name: document.getElementById("senderName").value.trim(),
-        email: document.getElementById("senderEmail").value.trim(),
-        topic: document.getElementById("inquiryTopic").value,
-        message: document.getElementById("senderMessage").value.trim()
-      };
-      if (STORE_CONFIG.contactFormEndpoint) {
-        statusEl.style.display = "block";
-        statusEl.textContent = "Sending message...";
-        fetch(STORE_CONFIG.contactFormEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        }).then(function(res) {
-          statusEl.textContent = res.ok ? "Thanks, " + payload.name + "! Your message was sent to Paddy Grips." : "Error sending. Email " + STORE_CONFIG.supportEmail;
-          if (res.ok) e.target.reset();
-        });
-        return;
-      }
-      statusEl.style.display = "block";
-      statusEl.textContent = "Thanks! Your message is ready—connect Formspree in STORE_CONFIG.contactFormEndpoint or email " + STORE_CONFIG.supportEmail + ".";
+      const s = document.getElementById("formStatus");
+      s.style.display = "block";
+      s.textContent = "Thanks! Your message is ready—connect Formspree in STORE_CONFIG or email " + STORE_CONFIG.supportEmail + ".";
       e.target.reset();
     }
 
     function toggleFaq(btn) {
       const item = btn.parentElement;
-      const isOpen = item.classList.contains("open");
+      const wasOpen = item.classList.contains("open");
       document.querySelectorAll(".faq-item").forEach(function(el) {
         el.classList.remove("open");
         el.querySelector("span:last-child").textContent = "+";
       });
-      if (!isOpen) {
+      if (!wasOpen) {
         item.classList.add("open");
         btn.querySelector("span:last-child").textContent = "−";
       }
     }
 
     const observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add("visible"); });
     }, { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach(function(el) { observer.observe(el); });
   </script>
