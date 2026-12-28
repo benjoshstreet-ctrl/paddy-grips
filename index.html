@@ -1991,7 +1991,7 @@
       checkoutUrl: "",
       bundle2PackUrl: "",
       productLinks: { 1: "", 2: "", 3: "" },
-      contactFormEndpoint: "",
+      contactFormEndpoint: "https://formspree.io/f/mnpvwvkd",
       supportEmail: "support@paddygrips.com"
     };
 
@@ -2242,12 +2242,35 @@
       alert("Cart Ready ($" + t.total.toFixed(2) + ")! Connect your Stripe or Shopify checkout link in STORE_CONFIG to accept orders.");
     }
 
-    function handleContactSubmit(e) {
+     function handleContactSubmit(e) {
       e.preventDefault();
       const s = document.getElementById("formStatus");
+      const payload = {
+        name: document.getElementById("senderName").value.trim(),
+        email: document.getElementById("senderEmail").value.trim(),
+        topic: document.getElementById("inquiryTopic").value,
+        message: document.getElementById("senderMessage").value.trim()
+      };
+
       s.style.display = "block";
-      s.textContent = "Thanks! Your message is ready—connect Formspree in STORE_CONFIG or email " + STORE_CONFIG.supportEmail + ".";
-      e.target.reset();
+      s.textContent = "Sending your message...";
+
+      fetch(STORE_CONFIG.contactFormEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) {
+        if (res.ok) {
+          s.textContent = "Thanks, " + payload.name + "! Your message was sent to the Paddy Grips team.";
+          e.target.reset();
+        } else {
+          s.textContent = "Something went wrong—please email " + STORE_CONFIG.supportEmail + " directly.";
+        }
+      })
+      .catch(function() {
+        s.textContent = "Network error—please email " + STORE_CONFIG.supportEmail + " directly.";
+      });
     }
 
     function toggleFaq(btn) {
