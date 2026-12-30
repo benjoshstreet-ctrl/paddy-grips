@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paddy Grips | Quick 30-Second Parent Poll</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FCF8F2;
+      --white: #FFFFFF;
+      --forest: #35684E;
+      --forest-dark: #224634;
+      --forest-light: #E6F3EC;
+      --honey: #F2A33C;
+      --text: #1C221F;
+      --muted: #58615D;
+      --border: #E6DEC8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      padding: 24px 16px 60px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .header-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(28, 34, 31, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--forest-light);
+      color: var(--forest-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.85rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--forest); }
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .preview-strip {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .chip {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .q-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(28, 34, 31, 0.04);
+    }
+    .q-card.highlight {
+      border: 2px solid var(--honey);
+      background: #FFFDF9;
+    }
+    .q-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover {
+      background: var(--forest-light);
+      border-color: var(--forest);
+    }
+    .opt input {
+      accent-color: var(--forest);
+      width: 17px;
+      height: 17px;
+    }
+    textarea, input[type="email"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--cream);
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-top: 6px;
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--forest);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 10px 22px rgba(53, 104, 78, 0.25);
+    }
+    .submit-btn:hover { background: var(--forest-dark); }
+    #thanksBox {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--forest);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+    #thanksBox h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.7rem;
+      color: var(--forest-dark);
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header-card">
+      <span class="badge">30-Second Parent Feedback</span>
+      <h1>Help Us Build <span>Paddy Grips</span></h1>
+      <p class="sub">
+        We're launching crawling gear with <strong>sewn-in 6mm knee cushions &amp; silicone floor grips</strong> so tiny knees stay protected on wood and tile until first steps. Tell us honestly what you think!
+      </p>
+      <div class="preview-strip">
+        <span class="chip">Grip Pants + Socks ($22)</span>
+        <span class="chip">Cozy Bear Crawler ($28)</span>
+        <span class="chip">Dino Explorer ($28)</span>
+      </div>
+    </div>
+
+    <form id="pollForm">
+      <div class="q-card">
+        <span class="q-title">1. First impression: What do you think of built-in knee pads + floor grips?</span>
+        <label class="opt"><input type="radio" name="impression" value="Love it - huge problem solver" required /> Love it — huge problem solver</label>
+        <label class="opt"><input type="radio" name="impression" value="Cool idea, but I have questions" /> Cool idea, but I have questions</label>
+        <label class="opt"><input type="radio" name="impression" value="Not really something I need" /> Not really something I need</label>
+      </div>
+
+      <div class="q-card">
+        <span class="q-title">2. Honestly, if these were in stock today ($22–$28), would you buy a pair?</span>
+        <label class="opt"><input type="radio" name="would_buy" value="Yes, I would buy right now" required onclick="highlightFix(false)" /> Yes, I'd buy right now</label>
+        <label class="opt"><input type="radio" name="would_buy" value="Maybe - on the fence" onclick="highlightFix(true)" /> Maybe — I'm on the fence</label>
+        <label class="opt"><input type="radio" name="would_buy" value="No, I would not buy" onclick="highlightFix(true)" /> No, I wouldn't buy</label>
+      </div>
+      <div class="q-card" id="improveCard">
+        <span class="q-title">3. If you picked "Maybe" or "No" (or have an idea): What should we make better?</span>
+        <label class="opt"><input type="checkbox" name="improve" value="Lower the price" /> Lower the price</label>
+        <label class="opt"><input type="checkbox" name="improve" value="Different colors or animal styles" /> Different colors or animal styles</label>
+        <label class="opt"><input type="checkbox" name="improve" value="Show real photos/videos of a baby wearing them" /> Show real photos/videos of a baby wearing them</label>
+        <label class="opt"><input type="checkbox" name="improve" value="Make it lighter/cooler for warm weather" /> Make it lighter/cooler for warm weather</label>
+        <textarea name="feedback_notes" rows="3" placeholder="Tell us honestly what would make this a 10/10 for you..."></textarea>
+      </div>
+
+      <div class="q-card">
+        <span class="q-title">4. If you DID grab one, which style would you pick first?</span>
+        <label class="opt"><input type="radio" name="favorite_style" value="Grip Pants + Attached Socks ($22)" required /> Everyday Grip Pants + Attached Socks ($22)</label>
+        <label class="opt"><input type="radio" name="favorite_style" value="Cozy Bear Crawler ($28)" /> Cozy Bear Crawler ($28)</label>
+        <label class="opt"><input type="radio" name="favorite_style" value="Dino Explorer Crawler ($28)" /> Dino Explorer Crawler ($28)</label>
+        <label class="opt"><input type="radio" name="favorite_style" value="None of these" /> None of these</label>
+      </div>
+
+      <div class="q-card">
+        <span class="q-title">5. Want 20% off + first dibs when our first batch drops? (Optional)</span>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:6px;">Leave your email and we'll send your VIP launch code as soon as stock arrives.</p>
+        <input type="email" name="vip_email" placeholder="parent@example.com" />
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Submit My Answers</button>
+    </form>
+
+    <div id="thanksBox">
+      <h2>Thank You!</h2>
+      <p style="color:var(--muted); font-size:0.98rem;">
+        Your feedback goes straight to the founders of Paddy Grips. If you dropped your email, keep an eye out for your <strong>20% VIP launch code</strong>!
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function highlightFix(isHesitant) {
+      const card = document.getElementById("improveCard");
+      if (isHesitant) {
+        card.classList.add("highlight");
+      } else {
+        card.classList.remove("highlight");
+      }
+    }
+
+    document.getElementById("pollForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.textContent = "Sending Answers...";
+      btn.disabled = true;
+
+      const formData = new FormData(e.target);
+      const improvements = formData.getAll("improve").join(", ");
+      const payload = {
+        topic: "Parent Ad Poll Response",
+        impression: formData.get("impression"),
+        would_buy: formData.get("would_buy"),
+        what_to_improve: improvements || "None checked",
+        open_feedback: formData.get("feedback_notes") || "None",
+        favorite_style: formData.get("favorite_style"),
+        vip_email: formData.get("vip_email") || "Not provided"
+      };
+
+      fetch("https://formspree.io", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) {
+        if (res.ok) {
+          document.getElementById("pollForm").style.display = "none";
+          document.getElementById("thanksBox").style.display = "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          btn.textContent = "Try Again";
+          btn.disabled = false;
+          alert("Something went wrong—please try submitting again.");
+        }
+      })
+      .catch(function() {
+        btn.textContent = "Try Again";
+        btn.disabled = false;
+        alert("Network error—please check your connection and try again.");
+      });
+    });
+  </script>
+</body>
+</html>
