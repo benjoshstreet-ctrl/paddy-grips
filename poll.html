@@ -3,16 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paddy Grips | Quick 30-Second Parent Poll</title>
+  <title>Paddy Grips | 30-Second Parent &amp; Gift Poll</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --cream: #FCF8F2;
       --white: #FFFFFF;
+      --sand: #F4ECE0;
       --forest: #35684E;
       --forest-dark: #224634;
       --forest-light: #E6F3EC;
       --honey: #F2A33C;
+      --honey-light: #FFF4E2;
       --text: #1C221F;
       --muted: #58615D;
       --border: #E6DEC8;
@@ -22,60 +26,99 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--cream);
       color: var(--text);
-      padding: 24px 16px 60px;
+      padding: 22px 16px 64px;
       line-height: 1.5;
     }
-    .wrap {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .header-card {
+    .wrap { max-width: 640px; margin: 0 auto; }
+
+    .hero-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
+      border-radius: 26px;
+      padding: 28px 22px;
       text-align: center;
       margin-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(28, 34, 31, 0.05);
+      box-shadow: 0 12px 30px rgba(28, 34, 31, 0.06);
     }
     .badge {
       display: inline-block;
       background: var(--forest-light);
       color: var(--forest-dark);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     h1 {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       line-height: 1.15;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     h1 span { color: var(--forest); }
     .sub {
       color: var(--muted);
       font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto 18px;
     }
-    .preview-strip {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-    .chip {
-      background: var(--cream);
+
+    .visual-showcase {
+      background: linear-gradient(145deg, var(--sand), #EADCC5);
       border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
     }
+    .photo-note {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .visual-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 10px;
+      border: 1px solid var(--border);
+    }
+    .visual-box h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+    .callout-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .callout-tag {
+      background: var(--forest-light);
+      color: var(--forest-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .callout-tag.honey {
+      background: var(--honey-light);
+      color: #7A4B08;
+    }
+
     .q-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -88,9 +131,18 @@
       border: 2px solid var(--honey);
       background: #FFFDF9;
     }
+    .q-step {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--forest);
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 3px;
+    }
     .q-title {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       margin-bottom: 12px;
       display: block;
     }
@@ -115,6 +167,7 @@
       accent-color: var(--forest);
       width: 17px;
       height: 17px;
+      flex-shrink: 0;
     }
     textarea, input[type="email"] {
       width: 100%;
@@ -134,7 +187,7 @@
       padding: 16px;
       border-radius: 999px;
       font-family: 'Outfit', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
@@ -151,71 +204,126 @@
     }
     #thanksBox h2 {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       color: var(--forest-dark);
       margin-bottom: 8px;
+    }
+    @media (max-width: 520px) {
+      .visual-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="header-card">
-      <span class="badge">30-Second Parent Feedback</span>
-      <h1>Help Us Build <span>Paddy Grips</span></h1>
+    <div class="hero-card">
+      <span class="badge">30-Second Parent &amp; Gift Poll</span>
+      <h1>Help Us Shape <span>Paddy Grips</span></h1>
       <p class="sub">
-        We're launching crawling gear with <strong>sewn-in 6mm knee cushions &amp; silicone floor grips</strong> so tiny knees stay protected on wood and tile until first steps. Tell us honestly what you think!
+        We're building crawling clothes with <strong>sewn-in knee cushions and grippy floor dots</strong> so babies don't bruise their knees or slip on wood and tile. Take 30 seconds to tell us what you think!
       </p>
-      <div class="preview-strip">
-        <span class="chip">Grip Pants + Socks ($22)</span>
-        <span class="chip">Cozy Bear Crawler ($28)</span>
-        <span class="chip">Dino Explorer ($28)</span>
+
+      <div class="visual-showcase">
+        <span class="photo-note">Real Sample Photos Coming Soon • How It Works</span>
+        <div class="visual-grid">
+          <div class="visual-box">
+            <svg width="115" height="105" viewBox="0 0 140 130" fill="none">
+              <path d="M42 16H98L104 104H78L70 56L62 104H36L42 16Z" fill="#35684E"/>
+              <rect x="40" y="56" width="20" height="24" rx="7" fill="#F2A33C"/>
+              <rect x="80" y="56" width="20" height="24" rx="7" fill="#F2A33C"/>
+              <circle cx="50" cy="64" r="2.5" fill="#FFF"/><circle cx="50" cy="72" r="2.5" fill="#FFF"/>
+              <circle cx="90" cy="64" r="2.5" fill="#FFF"/><circle cx="90" cy="72" r="2.5" fill="#FFF"/>
+              <rect x="36" y="100" width="26" height="13" rx="6.5" fill="#F2A33C"/>
+              <rect x="78" y="100" width="26" height="13" rx="6.5" fill="#F2A33C"/>
+            </svg>
+            <h3>Grip Pants + Socks</h3>
+            <div class="callout-list">
+              <span class="callout-tag">1. Built-In 6mm Knee Pads</span>
+              <span class="callout-tag honey">2. Silicone Floor Grip Dots</span>
+              <span class="callout-tag">3. Attached Stay-On Socks</span>
+            </div>
+          </div>
+
+          <div class="visual-box">
+            <svg width="115" height="105" viewBox="0 0 140 130" fill="none">
+              <rect x="38" y="20" width="64" height="86" rx="26" fill="#8C5E3C"/>
+              <circle cx="44" cy="22" r="12" fill="#8C5E3C"/><circle cx="96" cy="22" r="12" fill="#8C5E3C"/>
+              <rect x="44" y="66" width="20" height="24" rx="7" fill="#F2A33C"/>
+              <rect x="76" y="66" width="20" height="24" rx="7" fill="#F2A33C"/>
+              <circle cx="54" cy="74" r="2.5" fill="#FFF"/><circle cx="54" cy="82" r="2.5" fill="#FFF"/>
+              <circle cx="86" cy="74" r="2.5" fill="#FFF"/><circle cx="86" cy="82" r="2.5" fill="#FFF"/>
+            </svg>
+            <h3>Bear &amp; Dino Crawlers</h3>
+            <div class="callout-list">
+              <span class="callout-tag">1. Hoodless &amp; Flat-Backed</span>
+              <span class="callout-tag honey">2. Cushioned Grip Knees</span>
+              <span class="callout-tag">3. Bare-Toe Grip Cuffs</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <form id="pollForm">
       <div class="q-card">
-        <span class="q-title">1. First impression: What do you think of built-in knee pads + floor grips?</span>
-        <label class="opt"><input type="radio" name="impression" value="Love it - huge problem solver" required /> Love it — huge problem solver</label>
-        <label class="opt"><input type="radio" name="impression" value="Cool idea, but I have questions" /> Cool idea, but I have questions</label>
-        <label class="opt"><input type="radio" name="impression" value="Not really something I need" /> Not really something I need</label>
+        <span class="q-step">Question 1 of 6</span>
+        <span class="q-title">First up—who's answering this poll?</span>
+        <label class="opt"><input type="radio" name="respondent_type" value="Parent of a crawling baby (6-18M)" required /> Parent of a baby who is crawling (or about to start)</label>
+        <label class="opt"><input type="radio" name="respondent_type" value="Parent of newborn or expecting" /> Parent of a newborn or expecting a baby soon</label>
+        <label class="opt"><input type="radio" name="respondent_type" value="Grandparent / Aunt / Uncle / Gift shopper" /> Grandparent, aunt, uncle, or shopping for baby gifts</label>
+        <label class="opt"><input type="radio" name="respondent_type" value="No babies right now" /> No babies right now — just checking it out</label>
       </div>
 
       <div class="q-card">
-        <span class="q-title">2. Honestly, if these were in stock today ($22–$28), would you buy a pair?</span>
-        <label class="opt"><input type="radio" name="would_buy" value="Yes, I would buy right now" required onclick="highlightFix(false)" /> Yes, I'd buy right now</label>
-        <label class="opt"><input type="radio" name="would_buy" value="Maybe - on the fence" onclick="highlightFix(true)" /> Maybe — I'm on the fence</label>
-        <label class="opt"><input type="radio" name="would_buy" value="No, I would not buy" onclick="highlightFix(true)" /> No, I wouldn't buy</label>
+        <span class="q-step">Question 2 of 6</span>
+        <span class="q-title">When a baby crawls on wood or tile, what's the biggest headache?</span>
+        <label class="opt"><input type="radio" name="biggest_pain" value="Red or sore knees on hard floors" required /> Red, sore, or bruised knees on hard floors</label>
+        <label class="opt"><input type="radio" name="biggest_pain" value="Slipping backward on slick floors" /> Slipping backward instead of getting traction</label>
+        <label class="opt"><input type="radio" name="biggest_pain" value="Strap-on knee pads sliding down" /> Strap-on knee pads twisting down around their ankles</label>
+        <label class="opt"><input type="radio" name="biggest_pain" value="Socks constantly kicking off while crawling" /> Socks constantly kicking off while crawling</label>
       </div>
+
+      <div class="q-card">
+        <span class="q-step">Question 3 of 6</span>
+        <span class="q-title">If these were in stock today, would you buy a pair (or gift one)?</span>
+        <label class="opt"><input type="radio" name="would_buy" value="Yes — I'd grab the Grip Pants + Attached Socks" required onclick="highlightFix(false)" /> Yes — I'd grab the Everyday Grip Pants + Attached Socks</label>
+        <label class="opt"><input type="radio" name="would_buy" value="Yes — I'd grab the Cozy Bear or Dino Crawler" onclick="highlightFix(false)" /> Yes — I'd grab the Cozy Bear or Dino Explorer Crawler</label>
+        <label class="opt"><input type="radio" name="would_buy" value="Maybe — I'm on the fence" onclick="highlightFix(true)" /> Maybe — I'm on the fence</label>
+        <label class="opt"><input type="radio" name="would_buy" value="No — not for me" onclick="highlightFix(true)" /> No — probably wouldn't buy</label>
+      </div>
+
+      <div class="q-card">
+        <span class="q-step">Question 4 of 6</span>
+        <span class="q-title">What feels like a fair, no-brainer price for built-in knee pads + grips?</span>
+        <label class="opt"><input type="radio" name="fair_price" value="Under $20" required /> Under $20</label>
+        <label class="opt"><input type="radio" name="fair_price" value="$20 – $25" /> $20 – $25</label>
+        <label class="opt"><input type="radio" name="fair_price" value="$25 – $30" /> $25 – $30</label>
+        <label class="opt"><input type="radio" name="fair_price" value="$30+ (worth it if it saves knees)" /> $30+ (totally worth it if it actually saves their knees)</label>
+      </div>
+
       <div class="q-card" id="improveCard">
-        <span class="q-title">3. If you picked "Maybe" or "No" (or have an idea): What should we make better?</span>
-        <label class="opt"><input type="checkbox" name="improve" value="Lower the price" /> Lower the price</label>
-        <label class="opt"><input type="checkbox" name="improve" value="Different colors or animal styles" /> Different colors or animal styles</label>
-        <label class="opt"><input type="checkbox" name="improve" value="Show real photos/videos of a baby wearing them" /> Show real photos/videos of a baby wearing them</label>
-        <label class="opt"><input type="checkbox" name="improve" value="Make it lighter/cooler for warm weather" /> Make it lighter/cooler for warm weather</label>
-        <textarea name="feedback_notes" rows="3" placeholder="Tell us honestly what would make this a 10/10 for you..."></textarea>
+        <span class="q-step">Question 5 of 6</span>
+        <span class="q-title">What would make Paddy Grips a 10/10 must-buy for you?</span>
+        <label class="opt"><input type="checkbox" name="improve" value="Real photos and videos of a baby crawling in them" /> Real photos &amp; videos of a baby crawling in them</label>
+        <label class="opt"><input type="checkbox" name="improve" value="More colors or cute animal designs" /> More colors or cute animal designs</label>
+        <label class="opt"><input type="checkbox" name="improve" value="Lightweight fabric so baby doesn't overheat" /> Super lightweight fabric so baby doesn't overheat</label>
+        <label class="opt"><input type="checkbox" name="improve" value="Multi-pack bundle discount" /> Multi-pack bundle deal (2 or 3 pairs)</label>
+        <textarea name="feedback_notes" rows="3" placeholder="Any honest advice, concerns, or ideas? Tell us anything..."></textarea>
       </div>
 
       <div class="q-card">
-        <span class="q-title">4. If you DID grab one, which style would you pick first?</span>
-        <label class="opt"><input type="radio" name="favorite_style" value="Grip Pants + Attached Socks ($22)" required /> Everyday Grip Pants + Attached Socks ($22)</label>
-        <label class="opt"><input type="radio" name="favorite_style" value="Cozy Bear Crawler ($28)" /> Cozy Bear Crawler ($28)</label>
-        <label class="opt"><input type="radio" name="favorite_style" value="Dino Explorer Crawler ($28)" /> Dino Explorer Crawler ($28)</label>
-        <label class="opt"><input type="radio" name="favorite_style" value="None of these" /> None of these</label>
+        <span class="q-step">Question 6 of 6 (Optional)</span>
+        <span class="q-title">Want 20% off + first dibs when our first batch drops?</span>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:6px;">Drop your email and we'll send your VIP launch code as soon as samples &amp; stock are ready.</p>
+        <input type="email" name="vip_email" placeholder="you@example.com" />
       </div>
 
-      <div class="q-card">
-        <span class="q-title">5. Want 20% off + first dibs when our first batch drops? (Optional)</span>
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:6px;">Leave your email and we'll send your VIP launch code as soon as stock arrives.</p>
-        <input type="email" name="vip_email" placeholder="parent@example.com" />
-      </div>
-
-      <button type="submit" class="submit-btn" id="submitBtn">Submit My Answers</button>
+      <button type="submit" class="submit-btn" id="submitBtn">Send My Answers</button>
     </form>
 
     <div id="thanksBox">
-      <h2>Thank You!</h2>
+      <h2>You're Awesome — Thank You!</h2>
       <p style="color:var(--muted); font-size:0.98rem;">
-        Your feedback goes straight to the founders of Paddy Grips. If you dropped your email, keep an eye out for your <strong>20% VIP launch code</strong>!
+        Your feedback goes straight to the founders of Paddy Grips. If you left your email, keep an eye out for your <strong>20% VIP launch code</strong>!
       </p>
     </div>
   </div>
@@ -239,16 +347,17 @@
       const formData = new FormData(e.target);
       const improvements = formData.getAll("improve").join(", ");
       const payload = {
-        topic: "Parent Ad Poll Response",
-        impression: formData.get("impression"),
+        topic: "Parent & Gift Poll Response",
+        who_is_answering: formData.get("respondent_type"),
+        biggest_pain: formData.get("biggest_pain"),
         would_buy: formData.get("would_buy"),
+        fair_price: formData.get("fair_price"),
         what_to_improve: improvements || "None checked",
         open_feedback: formData.get("feedback_notes") || "None",
-        favorite_style: formData.get("favorite_style"),
         vip_email: formData.get("vip_email") || "Not provided"
       };
 
-      fetch("https://formspree.io/f/mnpvwvkd", {
+      fetch("https://formspree.io", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
