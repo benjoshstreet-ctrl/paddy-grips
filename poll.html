@@ -248,7 +248,7 @@
         vip_email: formData.get("vip_email") || "Not provided"
       };
 
-      fetch("https://formspree.io", {
+      fetch("https://formspree.io/f/mnpvwvkd", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
